@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Fleet Inspection System — Expertise Contracting</title>
+<style>
+:root{
+  --nv:#0F2240;--nv2:#1F3864;--bl:#2563EB;--bll:#EFF6FF;
+  --am:#D97706;--aml:#FFFBEB;--rd:#DC2626;--rdl:#FEF2F2;
+  --gn:#16A34A;--gnl:#F0FDF4;--pu:#7C3AED;--pul:#F5F3FF;
+  --g0:#F8FAFC;--g1:#F1F5F9;--g2:#E2E8F0;--g3:#CBD5E1;
+  --g4:#94A3B8;--g5:#64748B;--g6:#475569;--g7:#334155;--g8:#1E293B;
+  --rr:8px;--rl:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--g0);color:var(--g8);min-height:100vh;font-size:14px;line-height:1.5}
+.topbar{background:var(--nv);color:#fff;padding:0 1.25rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 4px 6px rgba(0,0,0,.07)}
+.tbl{display:flex;align-items:center;gap:12px}
+.logo{width:32px;height:32px;background:var(--bl);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;flex-shrink:0}
+.topbar h1{font-size:13px;font-weight:600}
+.topbar p{font-size:11px;color:rgba(255,255,255,.5);margin-top:1px}
+.tnav{display:flex;gap:3px}
+.tn{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:none;color:rgba(255,255,255,.65);background:transparent;font-family:inherit}
+.tn:hover,.tn.on{background:rgba(255,255,255,.18);color:#fff}
+.page{display:none}.page.on{display:block}
+.stpr{background:#fff;border-bottom:1px solid var(--g2);padding:0 .75rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.stpr::-webkit-scrollbar{display:none}
+.stpr-i{display:inline-flex;min-width:100%}
+.stab{display:inline-flex;align-items:center;gap:6px;padding:12px 13px;font-size:12px;font-weight:500;color:var(--g4);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;user-select:none}
+.stab.on{color:var(--nv2);border-bottom-color:var(--nv2)}
+.stab.dn{color:var(--gn)}
+.snum{width:20px;height:20px;border-radius:50%;background:var(--g2);color:var(--g5);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stab.on .snum{background:var(--nv2);color:#fff}
+.stab.dn .snum{background:var(--gn);color:#fff}
+.pw{height:3px;background:var(--g2)}
+.pb{height:3px;background:var(--nv2);transition:width .4s}
+.main{max-width:860px;margin:0 auto;padding:1.25rem 1rem 5.5rem}
+.card{background:#fff;border:1px solid var(--g2);border-radius:var(--rl);margin-bottom:1rem;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ch{padding:13px 18px;border-bottom:1px solid var(--g1);display:flex;align-items:center;gap:10px}
+.ci{width:30px;height:30px;border-radius:var(--rr);background:var(--bll);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ch h2{font-size:13px;font-weight:600}
+.ch p{font-size:11px;color:var(--g4);margin-top:1px}
+.cb{padding:18px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+@media(max-width:580px){.g2,.g3{grid-template-columns:1fr}}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:11px;font-weight:600;color:var(--g5);text-transform:uppercase;letter-spacing:.04em}
+.fld input,.fld select,.fld textarea{width:100%;padding:8px 10px;border:1px solid var(--g3);border-radius:var(--rr);font-size:13px;color:var(--g8);background:#fff;font-family:inherit}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--bl);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.fld input[readonly]{background:var(--g0);color:var(--g5)}
+.fld textarea{resize:vertical;min-height:72px}
+.bg{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.bb{padding:7px 13px;border-radius:var(--rr);font-size:12px;font-weight:500;cursor:pointer;border:1.5px solid var(--g3);background:#fff;color:var(--g6);transition:all .15s;user-select:none;white-space:nowrap;font-family:inherit}
+.bb:hover{border-color:var(--nv2);color:var(--nv2);background:var(--bll)}
+.bb.s{border-color:var(--nv2);background:var(--nv2);color:#fff}
+.bb.sok{border-color:var(--gn);background:var(--gnl);color:var(--gn)}
+.bb.swn{border-color:var(--am);background:var(--aml);color:var(--am)}
+.bb.sbd{border-color:var(--rd);background:var(--rdl);color:var(--rd)}
+.bbs{padding:4px 8px;border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;border:1.5px solid var(--g3);background:#fff;color:var(--g6);white-space:nowrap;font-family:inherit}
+.bbs:hover{border-color:var(--nv2);color:var(--nv2)}
+.bbs.s{border-color:var(--nv2);background:var(--nv2);color:#fff}
+.bbs.sok{border-color:var(--gn);background:var(--gnl);color:var(--gn)}
+.bbs.swn{border-color:var(--am);background:var(--aml);color:var(--am)}
+.bbs.sbd{border-color:var(--rd);background:var(--rdl);color:var(--rd)}
+.ctbl{width:100%;border-collapse:collapse}
+.ctbl th{font-size:10px;font-weight:700;color:var(--g5);text-transform:uppercase;letter-spacing:.05em;padding:8px 10px;background:var(--g0);border-bottom:1px solid var(--g2);text-align:left;white-space:nowrap}
+.ctbl th.c{text-align:center}
+.ctbl td{padding:7px 10px;border-bottom:1px solid var(--g1);font-size:12px;vertical-align:middle}
+.ctbl tr:last-child td{border-bottom:none}
+.ctbl tr:hover td{background:var(--g0)}
+.ctbl td.c{text-align:center}
+.ctbl input[type=text]{font-size:11px;padding:3px 6px;border:1px solid var(--g3);border-radius:6px;width:100%;background:#fff;color:var(--g8);font-family:inherit}
+.ctbl input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--nv2)}
+.tw{overflow-x:auto}
+.rdmg td{background:#FFFBEB!important}
+.rmaj td{background:#FEF2F2!important}
+.bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;white-space:nowrap}
+.bbl{background:var(--bll);color:var(--bl)}.bbg{background:var(--gnl);color:var(--gn)}
+.bba{background:var(--aml);color:var(--am)}.bbr{background:var(--rdl);color:var(--rd)}.bbx{background:var(--g1);color:var(--g5)}
+.al{display:flex;gap:10px;padding:10px 14px;border-radius:var(--rr);font-size:12px;margin-bottom:12px}
+.ali{background:var(--bll);color:#1D4ED8}.alw{background:var(--aml);color:#92400E}
+.ale{background:var(--rdl);color:#991B1B}.alo{background:var(--gnl);color:#14532D}
+.mets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
+@media(max-width:580px){.mets{grid-template-columns:repeat(2,1fr)}}
+.met{background:#fff;border:1px solid var(--g2);border-radius:var(--rl);padding:14px;text-align:center}
+.mv{font-size:22px;font-weight:700;color:var(--g8)}
+.mv.r{color:var(--rd)}.mv.g{color:var(--gn)}.mv.a{color:var(--am)}.mv.b{color:var(--bl)}.mv.p{color:var(--pu)}
+.ml{font-size:10px;color:var(--g4);margin-top:2px;text-transform:uppercase;letter-spacing:.04em}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--g2);padding:10px 1.25rem;display:flex;gap:10px;z-index:100;box-shadow:0 -4px 12px rgba(0,0,0,.06)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--rr);font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--g3);background:#fff;color:var(--g7);font-family:inherit}
+.btn:hover{background:var(--g0)}
+.btn-n{background:var(--nv2);color:#fff;border-color:var(--nv2);margin-left:auto}
+.btn-n:hover{background:var(--nv)}
+.btn-g{background:var(--gn);color:#fff;border-color:var(--gn);margin-left:auto}
+.btn-g:hover{background:#15803D}
+.btn-b{background:var(--bl);color:#fff;border-color:var(--bl)}
+.btn-r{background:var(--rdl);color:var(--rd);border-color:#FECACA}
+.sec{display:none}.sec.on{display:block}
+.rtabs{display:flex;border:1px solid var(--g2);border-radius:var(--rr);overflow:hidden;margin-bottom:1rem}
+.rtab{flex:1;padding:8px 4px;font-size:12px;text-align:center;cursor:pointer;background:#fff;color:var(--g5);border:none;border-right:1px solid var(--g2);font-weight:500;font-family:inherit}
+.rtab:last-child{border-right:none}
+.rtab.on{background:var(--nv2);color:#fff}
+.rv{display:none}.rv.on{display:block}
+.rtbl{width:100%;border-collapse:collapse;font-size:12px}
+.rtbl th{font-size:10px;font-weight:700;color:var(--g5);text-transform:uppercase;letter-spacing:.04em;padding:9px 10px;background:var(--g0);border-bottom:1px solid var(--g2);text-align:left;white-space:nowrap}
+.rtbl td{padding:8px 10px;border-bottom:1px solid var(--g1);vertical-align:middle}
+.rtbl tr:hover td{background:var(--g0)}.rtbl tr:last-child td{border-bottom:none}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.fbar input,.fbar select{padding:7px 10px;border:1px solid var(--g3);border-radius:var(--rr);font-size:12px;background:#fff;color:var(--g8);font-family:inherit}
+.fbar input{flex:1;min-width:160px}
+.ebtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.movl{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto}
+.movl.on{display:flex}
+.modal{background:#fff;border-radius:var(--rl);max-width:700px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2);margin:auto}
+.mhdr{padding:16px 20px;border-bottom:1px solid var(--g2);display:flex;justify-content:space-between;align-items:center}
+.mhdr h3{font-size:14px;font-weight:600}
+.mclose{width:28px;height:28px;border-radius:50%;background:var(--g1);border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.mbody{padding:20px;max-height:70vh;overflow-y:auto}
+.done{text-align:center;padding:2.5rem 1.5rem}
+.done-ic{width:68px;height:68px;border-radius:50%;background:var(--gnl);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 1.25rem}
+hr.dv{border:none;border-top:1px solid var(--g1);margin:14px 0}
+.vbox{display:none;margin-top:10px;padding:14px;background:var(--aml);border:1px solid #FDE68A;border-radius:var(--rr)}
+.sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:1rem}
+@media(max-width:500px){.sig-grid{grid-template-columns:1fr}}
+.slbl{font-size:11px;font-weight:700;color:var(--g6);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.swrap{border:1px solid var(--g3);border-radius:var(--rr);height:75px;background:#fff;overflow:hidden;cursor:crosshair}
+.swrap canvas{width:100%;height:100%}
+.sclr{font-size:10px;color:var(--g4);cursor:pointer;text-decoration:underline;margin-top:3px;display:inline-block}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px;margin-bottom:8px}
+.pht{position:relative;border-radius:var(--rr);overflow:hidden;aspect-ratio:1;border:1px solid var(--g2);background:var(--g1)}
+.pht img{width:100%;height:100%;object-fit:cover;display:block}
+.phd{position:absolute;top:3px;right:3px;width:18px;height:18px;background:rgba(0,0,0,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:11px;color:#fff}
+.phl{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:8px;padding:2px 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pha{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;aspect-ratio:1;border:2px dashed var(--g3);border-radius:var(--rr);cursor:pointer;background:var(--g0);color:var(--g4);font-size:10px;font-weight:500;max-width:88px}
+.pha:hover{border-color:var(--bl);color:var(--bl);background:var(--bll)}
+.pha span{font-size:20px;line-height:1}
+.ctot{display:flex;justify-content:space-between;align-items:center;padding:13px 10px;border-top:2px solid var(--g2);font-weight:700;font-size:15px}
+.cinp{width:90px;padding:5px 8px;border:1px solid var(--g3);border-radius:6px;font-size:12px;text-align:right;font-family:inherit}
+@media print{
+  .topbar,.stpr,.pw,.bnav,.rtabs,.ebtns,.fbar{display:none!important}
+  body *{visibility:hidden}
+  #print-report,#print-report *{visibility:visible}
+  #print-report{position:absolute;left:0;top:0;width:100%}
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;margin-bottom:10px}
+  body{background:#fff}
+  .pha,.phd,.movl{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="print-report" style="display:none"></div>
+<div class="topbar">
+  <div class="tbl">
+    <div class="logo">E</div>
+    <div><h1>Fleet Inspection System</h1><p>Expertise Contracting Co. Ltd</p></div>
+  </div>
+  <div class="tnav">
+    <button class="tn on" id="nav-inspect" onclick="switchPage('inspect')">&#128269; Inspection</button>
+    <button class="tn" id="nav-issue" onclick="switchPage('issue')">&#128228; Issuance</button>
+    <button class="tn" id="nav-reports" onclick="switchPage('reports');buildReports()">&#128202; Reports</button>
+  </div>
+</div>
+
+<div class="page on" id="page-inspect">
+  <div class="stpr"><div class="stpr-i">
+    <div class="stab on" onclick="goStep(1)" id="tab1"><span class="snum">1</span>Vehicle</div>
+    <div class="stab" onclick="goStep(2)" id="tab2"><span class="snum">2</span>Returner</div>
+    <div class="stab" onclick="goStep(3)" id="tab3"><span class="snum">3</span>Accessories</div>
+    <div class="stab" onclick="goStep(4)" id="tab4"><span class="snum">4</span>Exterior</div>
+    <div class="stab" onclick="goStep(5)" id="tab5"><span class="snum">5</span>Interior</div>
+    <div class="stab" onclick="goStep(6)" id="tab6"><span class="snum">6</span>Summary</div>
+  </div></div>
+  <div class="pw"><div class="pb" id="prog" style="width:14%"></div></div>
+  <div class="main">
+
+  <!-- STEP 1 -->
+  <div class="sec on" id="sec1">
+    <div class="card">
+      <div class="ch"><div class="ci">&#128663;</div><div><h2>Vehicle information</h2><p>Enter vehicle details for this return</p></div></div>
+      <div class="cb">
+        <div class="g2" style="margin-bottom:11px">
+          <div class="fld"><label>Asset ID #</label><input type="text" id="v_asset" placeholder="e.g. VH-1042" oninput="matchIss()"/></div>
+          <div class="fld"><label>Plate number</label><input type="text" id="v_plate" placeholder="e.g. 1234 ABC" oninput="matchIss()"/></div>
+          <div class="fld"><label>Make</label><input type="text" id="v_make" placeholder="e.g. Toyota"/></div>
+          <div class="fld"><label>Model</label><input type="text" id="v_model" placeholder="e.g. Land Cruiser"/></div>
+          <div class="fld"><label>Year</label><input type="text" id="v_year" placeholder="e.g. 2022"/></div>
+          <div class="fld"><label>Color</label><input type="text" id="v_color" placeholder="e.g. White"/></div>
+          <div class="fld"><label>Department</label><input type="text" id="v_dept" placeholder="e.g. Operations"/></div>
+        </div>
+        <div class="fld" style="margin-bottom:11px">
+          <label>Vehicle type</label>
+          <div class="bg" id="vtype_bg">
+            <button class="bb" onclick="pickBB('vtype_bg','v_type',this,'Sedan')">&#128663; Sedan</button>
+            <button class="bb" onclick="pickBB('vtype_bg','v_type',this,'SUV / 4x4')">&#128665; SUV/4x4</button>
+            <button class="bb" onclick="pickBB('vtype_bg','v_type',this,'Pickup Truck')">&#128763; Pickup</button>
+            <button class="bb" onclick="pickBB('vtype_bg','v_type',this,'Light Van')">&#128656; Van</button>
+            <button class="bb" onclick="pickBB('vtype_bg','v_type',this,'Bus (Minibus)')">&#128652; Minibus</button>
+            <button class="bb" onclick="pickBB('vtype_bg','v_type',this,'Bus (Coaster)')">&#128652; Coaster</button>
+            <button class="bb" onclick="pickBB('vtype_bg','v_type',this,'Bus (Long)')">&#128652; Long Bus</button>
+            <button class="bb" onclick="pickBB('vtype_bg','v_type',this,'Heavy Truck')">&#128667; Heavy Truck</button>
+            <button class="bb" onclick="pickBB('vtype_bg','v_type',this,'Flatbed Truck')">&#128666; Flatbed</button>
+            <button class="bb" onclick="pickBB('vtype_bg','v_type',this,'Other')">&#9881; Other</button>
+          </div>
+          <input type="hidden" id="v_type" value=""/>
+        </div>
+        <hr class="dv"/>
+        <div class="g3" style="margin-bottom:11px">
+          <div class="fld"><label>KM at issuance</label><input type="number" id="v_kmi" placeholder="0" oninput="calcKm()"/></div>
+          <div class="fld"><label>KM at return</label><input type="number" id="v_kmr" placeholder="0" oninput="calcKm()"/></div>
+          <div class="fld"><label>KM driven (auto)</label><input type="text" id="v_kmd" readonly placeholder="Auto"/></div>
+        </div>
+        <div class="g2" style="margin-bottom:11px">
+          <div class="fld"><label>Fuel at issuance</label>
+            <div class="bg" id="vfi_bg">
+              <button class="bb sok" onclick="pickFuel('vfi_bg','v_fi',this,'Full')">&#9981; Full</button>
+              <button class="bb" onclick="pickFuel('vfi_bg','v_fi',this,'3/4')">3/4</button>
+              <button class="bb" onclick="pickFuel('vfi_bg','v_fi',this,'1/2')">1/2</button>
+              <button class="bb swn" onclick="pickFuel('vfi_bg','v_fi',this,'1/4')">1/4</button>
+              <button class="bb sbd" onclick="pickFuel('vfi_bg','v_fi',this,'Empty')">Empty</button>
+            </div>
+            <input type="hidden" id="v_fi" value="Full"/>
+          </div>
+          <div class="fld"><label>Fuel at return</label>
+            <div class="bg" id="vfr_bg">
+              <button class="bb" onclick="pickFuel('vfr_bg','v_fr',this,'Full')">&#9981; Full</button>
+              <button class="bb" onclick="pickFuel('vfr_bg','v_fr',this,'3/4')">3/4</button>
+              <button class="bb" onclick="pickFuel('vfr_bg','v_fr',this,'1/2')">1/2</button>
+              <button class="bb" onclick="pickFuel('vfr_bg','v_fr',this,'1/4')">1/4</button>
+              <button class="bb" onclick="pickFuel('vfr_bg','v_fr',this,'Empty')">Empty</button>
+            </div>
+            <input type="hidden" id="v_fr" value=""/>
+          </div>
+        </div>
+        <hr class="dv"/>
+        <div class="g3">
+          <div class="fld"><label>Date of return</label><input type="date" id="v_date" onchange="calcDays()"/></div>
+          <div class="fld"><label>Time of return</label><input type="time" id="v_time"/></div>
+          <div class="fld"><label>Return location / gate</label><input type="text" id="v_loc" placeholder="e.g. Main yard - Gate 3"/></div>
+        </div>
+        <div class="fld" style="margin-top:11px"><label>Form reference #</label><input type="text" id="v_ref" readonly/></div>
+        <div id="iss_match" style="display:none;margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="sec" id="sec2">
+    <div class="card">
+      <div class="ch"><div class="ci">&#128100;</div><div><h2>Returner details</h2></div></div>
+      <div class="cb">
+        <div class="g2" style="margin-bottom:11px">
+          <div class="fld"><label>Full name</label><input type="text" id="r_name" placeholder="As per company ID"/></div>
+          <div class="fld"><label>Employee ID</label><input type="text" id="r_eid" placeholder="e.g. EMP-4521"/></div>
+          <div class="fld"><label>Department</label><input type="text" id="r_dept" placeholder="e.g. Operations"/></div>
+          <div class="fld"><label>Cost center</label><input type="text" id="r_cc" placeholder="e.g. CC-1104"/></div>
+          <div class="fld"><label>Job title</label><input type="text" id="r_title" placeholder="e.g. Site Foreman"/></div>
+          <div class="fld"><label>Mobile number</label><input type="tel" id="r_mob" placeholder="+966 5x xxx xxxx"/></div>
+          <div class="fld"><label>Project / site</label><input type="text" id="r_site" placeholder="e.g. Ras Tanura"/></div>
+          <div class="fld"><label>Direct supervisor</label><input type="text" id="r_sup" placeholder="Supervisor name"/></div>
+        </div>
+        <hr class="dv"/>
+        <div class="g3" style="margin-bottom:11px">
+          <div class="fld"><label>Date vehicle was issued</label><input type="date" id="r_issued" onchange="calcDays()"/></div>
+          <div class="fld"><label>Days of use (auto)</label><input type="text" id="r_days" readonly placeholder="Auto"/></div>
+          <div class="fld"><label>Assignment purpose</label><input type="text" id="r_purpose" placeholder="e.g. Site logistics"/></div>
+        </div>
+        <hr class="dv"/>
+        <div class="fld" style="margin-bottom:11px">
+          <label>Traffic violations during use?</label>
+          <div class="bg">
+            <button class="bb sok" id="vnobtn" onclick="pickViol('no')">&#10003; No violations</button>
+            <button class="bb" id="vyesbtn" onclick="pickViol('yes')">&#9888; Yes - violations</button>
+          </div>
+          <input type="hidden" id="r_viol" value="no"/>
+        </div>
+        <div class="vbox" id="viol_box">
+          <div class="al alw">&#9888; Document all violations - amount goes into cost summary.</div>
+          <div class="g3">
+            <div class="fld"><label># of violations</label><input type="number" id="viol_n" placeholder="0" min="0"/></div>
+            <div class="fld"><label>Total amount (SAR)</label><input type="number" id="viol_s" placeholder="0.00" step="0.01"/></div>
+            <div class="fld"><label>Saher / Muroor ref</label><input type="text" id="viol_r" placeholder="Reference #"/></div>
+          </div>
+        </div>
+        <div class="fld">
+          <label>Accident / incident during use?</label>
+          <div class="bg">
+            <button class="bb sok" id="anobtn" onclick="pickAcc('no')">&#10003; No incidents</button>
+            <button class="bb" id="ayesbtn" onclick="pickAcc('yes')">&#128680; Yes - accident</button>
+          </div>
+          <input type="hidden" id="r_acc" value="no"/>
+        </div>
+        <div id="acc_box" style="display:none;margin-top:10px;padding:14px;background:var(--rdl);border:1px solid #FECACA;border-radius:var(--rr)">
+          <div class="g2">
+            <div class="fld"><label>Police / Muroor report #</label><input type="text" id="acc_ref" placeholder="Report number"/></div>
+            <div class="fld"><label>Insurance claim?</label>
+              <div class="bg" id="ins_bg">
+                <button class="bb" onclick="pickBB('ins_bg','r_ins',this,'Yes')">Yes</button>
+                <button class="bb" onclick="pickBB('ins_bg','r_ins',this,'No')">No</button>
+                <button class="bb" onclick="pickBB('ins_bg','r_ins',this,'In progress')">In progress</button>
+              </div>
+              <input type="hidden" id="r_ins" value=""/>
+            </div>
+            <div class="fld" style="grid-column:1/-1"><label>Incident description</label><textarea id="acc_desc" placeholder="What happened, where, when..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="sec" id="sec3">
+    <div class="card">
+      <div class="ch"><div class="ci">&#128295;</div><div><h2>Accessories & items checklist</h2></div></div>
+      <div class="tw"><table class="ctbl"><thead><tr><th>Item</th><th class="c">Issued?</th><th class="c">Returned?</th><th>Condition</th><th class="c">Liable?</th></tr></thead><tbody id="acc_tb"></tbody></table></div>
+      <div style="padding:14px 18px;border-top:1px solid var(--g1)">
+        <div class="fld"><label>Other items</label><input type="text" id="acc_other" placeholder="Any additional items not listed"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="sec" id="sec4">
+    <div class="card">
+      <div class="ch"><div class="ci">&#128664;</div><div><h2>Exterior body condition</h2></div></div>
+      <div style="padding:12px 18px 0">
+        <div class="al ali">&#8505; <strong>Codes:</strong> B=Bent D=Dented S=Scratch CR=Cracked CH=Chip M=Missing R=Rusty RU=Rubbed HS=Hairline T=Torn N=None/OK</div>
+      </div>
+      <div class="tw"><table class="ctbl"><thead><tr><th>#</th><th>Zone</th><th>Damage code</th><th>Severity</th><th class="c">Pre-existing?</th><th class="c">User liable?</th></tr></thead><tbody id="ext_tb"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci">&#128760;</div><div><h2>Tires, wheels & brakes</h2></div></div>
+      <div class="tw"><table class="ctbl"><thead><tr><th>Item</th><th class="c">Front L</th><th class="c">Front R</th><th class="c">Rear L</th><th class="c">Rear R</th><th class="c">Spare</th><th>Issue</th></tr></thead><tbody id="tire_tb"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci">&#128247;</div><div><h2>Exterior damage photos</h2><p>Photograph each damaged zone</p></div></div>
+      <div style="padding:14px 18px">
+        <div class="al alw">&#128204; Take photos BEFORE the vehicle moves. Each photo is evidence for cost recovery.</div>
+        <div id="ext_pzones"></div>
+        <div style="margin-top:12px;border-top:1px solid var(--g1);padding-top:12px">
+          <div style="font-size:11px;font-weight:700;color:var(--g5);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px">General / overview photos</div>
+          <div id="pg_gen" class="phgrid"></div>
+          <div style="display:flex;gap:8px">
+            <label class="pha"><span>&#128247;</span>Camera<input type="file" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(this,'pg_gen','General')"/></label>
+            <label class="pha"><span>&#128444;</span>Gallery<input type="file" accept="image/*" style="display:none" onchange="handlePhoto(this,'pg_gen','General')"/></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="sec" id="sec5">
+    <div class="card">
+      <div class="ch"><div class="ci">&#129393;</div><div><h2>Interior condition</h2></div></div>
+      <div class="tw"><table class="ctbl"><thead><tr><th>Item</th><th>Condition</th><th class="c">Pre-existing?</th><th class="c">User liable?</th><th>Notes</th></tr></thead><tbody id="int_tb"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci">&#129529;</div><div><h2>Cleanliness & hygiene</h2></div></div>
+      <div class="tw"><table class="ctbl"><thead><tr><th>Check</th><th>Finding</th><th class="c">Chargeable?</th></tr></thead><tbody id="cln_tb"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci">&#128247;</div><div><h2>Interior photos</h2></div></div>
+      <div style="padding:14px 18px">
+        <div id="pg_int" class="phgrid"></div>
+        <div style="display:flex;gap:8px">
+          <label class="pha"><span>&#128247;</span>Camera<input type="file" accept="image/*" capture="environment" style="display:none" onchange="handlePhoto(this,'pg_int','Interior')"/></label>
+          <label class="pha"><span>&#128444;</span>Gallery<input type="file" accept="image/*" style="display:none" onchange="handlePhoto(this,'pg_int','Interior')"/></label>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ci">&#128196;</div><div><h2>Document compliance</h2></div></div>
+      <div class="tw"><table class="ctbl"><thead><tr><th>Document</th><th>Status</th><th>Expiry date</th><th class="c">Returned?</th></tr></thead><tbody id="doc_tb"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="sec" id="sec6"><div id="sec7c"></div></div>
+
+  <!-- DONE -->
+  <div class="sec" id="sec_done">
+    <div class="card"><div class="done">
+      <div class="done-ic">&#10003;</div>
+      <h2 style="font-size:18px;font-weight:700;margin-bottom:8px">Inspection submitted</h2>
+      <p style="color:var(--g5);font-size:13px;margin-bottom:1.5rem">Ref: <strong id="done_ref"></strong></p>
+      <div class="mets" id="done_mets"></div>
+      <div id="done_alert"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:1rem">
+        <button class="btn btn-b" onclick="printSingleInspection()">&#128424; Print / PDF</button>
+        <button class="btn" onclick="resetInsp()">&#128260; New inspection</button>
+        <button class="btn btn-n" onclick="switchPage('reports');buildReports()">&#128202; View records</button>
+      </div>
+      <p style="font-size:11px;color:var(--g4);margin-top:1.5rem">TLD-VCR-001 - Expertise Contracting Co. Ltd</p>
+    </div></div>
+  </div>
+
+  </div><!-- /main -->
+  <div class="bnav" id="bnav">
+    <button class="btn" id="btn_back" onclick="prevStep()" style="display:none">&#8592; Back</button>
+    <button class="btn btn-n" id="btn_next" onclick="nextStep()">Continue &#8594;</button>
+  </div>
+</div>
+
+<div class="page" id="page-issue">
+  <div class="main" style="padding-bottom:2rem">
+    <div class="card">
+      <div class="ch"><div class="ci">&#128228;</div><div><h2>Vehicle issuance record</h2><p>Log when a vehicle is issued to an employee</p></div></div>
+      <div class="cb">
+        <div class="g2" style="margin-bottom:11px">
+          <div class="fld"><label>Asset ID #</label><input type="text" id="i_asset" placeholder="e.g. VH-1042"/></div>
+          <div class="fld"><label>Plate number</label><input type="text" id="i_plate" placeholder="e.g. 1234 ABC"/></div>
+          <div class="fld"><label>Make</label><input type="text" id="i_make" placeholder="e.g. Toyota"/></div>
+          <div class="fld"><label>Model</label><input type="text" id="i_model" placeholder="e.g. Land Cruiser"/></div>
+          <div class="fld"><label>Year</label><input type="text" id="i_year" placeholder="e.g. 2022"/></div>
+        </div>
+        <div class="fld" style="margin-bottom:11px">
+          <label>Vehicle type</label>
+          <div class="bg" id="itype_bg">
+            <button class="bb" onclick="pickBB('itype_bg','i_type',this,'Sedan')">&#128663; Sedan</button>
+            <button class="bb" onclick="pickBB('itype_bg','i_type',this,'SUV / 4x4')">&#128665; SUV/4x4</button>
+            <button class="bb" onclick="pickBB('itype_bg','i_type',this,'Pickup Truck')">&#128763; Pickup</button>
+            <button class="bb" onclick="pickBB('itype_bg','i_type',this,'Light Van')">&#128656; Van</button>
+            <button class="bb" onclick="pickBB('itype_bg','i_type',this,'Bus (Minibus)')">&#128652; Minibus</button>
+            <button class="bb" onclick="pickBB('itype_bg','i_type',this,'Bus (Coaster)')">&#128652; Coaster</button>
+            <button class="bb" onclick="pickBB('itype_bg','i_type',this,'Bus (Long)')">&#128652; Long Bus</button>
+            <button class="bb" onclick="pickBB('itype_bg','i_type',this,'Heavy Truck')">&#128667; Heavy Truck</button>
+            <button class="bb" onclick="pickBB('itype_bg','i_type',this,'Flatbed Truck')">&#128666; Flatbed</button>
+            <button class="bb" onclick="pickBB('itype_bg','i_type',this,'Other')">&#9881; Other</button>
+          </div>
+          <input type="hidden" id="i_type" value=""/>
+        </div>
+        <hr class="dv"/>
+        <div class="g2" style="margin-bottom:11px">
+          <div class="fld"><label>Employee full name</label><input type="text" id="i_name" placeholder="As per ID"/></div>
+          <div class="fld"><label>Employee ID</label><input type="text" id="i_eid" placeholder="e.g. EMP-4521"/></div>
+          <div class="fld"><label>Department</label><input type="text" id="i_dept" placeholder="e.g. Operations"/></div>
+          <div class="fld"><label>Cost center</label><input type="text" id="i_cc" placeholder="e.g. CC-1104"/></div>
+          <div class="fld"><label>Job title</label><input type="text" id="i_title" placeholder="e.g. Site Foreman"/></div>
+          <div class="fld"><label>Mobile number</label><input type="tel" id="i_mob" placeholder="+966 5x xxx xxxx"/></div>
+          <div class="fld"><label>Project / site</label><input type="text" id="i_site" placeholder="e.g. Ras Tanura"/></div>
+          <div class="fld"><label>Supervisor name</label><input type="text" id="i_sup" placeholder="Direct supervisor"/></div>
+        </div>
+        <hr class="dv"/>
+        <div class="g3" style="margin-bottom:11px">
+          <div class="fld"><label>Date of issuance</label><input type="date" id="i_date"/></div>
+          <div class="fld"><label>Expected return date</label><input type="date" id="i_rdate"/></div>
+          <div class="fld"><label>KM at issuance</label><input type="number" id="i_km" placeholder="0"/></div>
+        </div>
+        <div class="g2" style="margin-bottom:11px">
+          <div class="fld"><label>Fuel level at issuance</label>
+            <div class="bg" id="ifuel_bg">
+              <button class="bb sok" onclick="pickBB('ifuel_bg','i_fuel',this,'Full')">&#9981; Full</button>
+              <button class="bb" onclick="pickBB('ifuel_bg','i_fuel',this,'3/4')">3/4</button>
+              <button class="bb" onclick="pickBB('ifuel_bg','i_fuel',this,'1/2')">1/2</button>
+              <button class="bb swn" onclick="pickBB('ifuel_bg','i_fuel',this,'1/4')">1/4</button>
+              <button class="bb sbd" onclick="pickBB('ifuel_bg','i_fuel',this,'Empty')">Empty</button>
+            </div>
+            <input type="hidden" id="i_fuel" value="Full"/>
+          </div>
+          <div class="fld"><label>Vehicle condition at issuance</label>
+            <div class="bg" id="icond_bg">
+              <button class="bb sok" onclick="pickBB('icond_bg','i_cond',this,'Excellent')">Excellent</button>
+              <button class="bb" onclick="pickBB('icond_bg','i_cond',this,'Good')">Good</button>
+              <button class="bb swn" onclick="pickBB('icond_bg','i_cond',this,'Fair')">Fair</button>
+              <button class="bb sbd" onclick="pickBB('icond_bg','i_cond',this,'Poor')">Poor</button>
+            </div>
+            <input type="hidden" id="i_cond" value=""/>
+          </div>
+        </div>
+        <div class="fld" style="margin-bottom:11px"><label>Assignment purpose</label><input type="text" id="i_purpose" placeholder="e.g. Site logistics"/></div>
+        <div class="fld" style="margin-bottom:11px"><label>Issuance ref #</label><input type="text" id="i_ref" readonly/></div>
+        <div class="fld"><label>Remarks / pre-existing damage</label><textarea id="i_remarks" placeholder="Note any pre-existing damage..."></textarea></div>
+        <div style="margin-top:1.25rem;text-align:center">
+          <button class="btn btn-n" onclick="saveIss()" style="min-width:200px;justify-content:center">&#128228; Save issuance record</button>
+        </div>
+        <div id="iss_conf" style="display:none;margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-reports">
+  <div class="main" style="padding-bottom:2rem">
+    <div class="mets" id="rpt_mets"></div>
+    <div class="rtabs">
+      <button class="rtab on" onclick="switchRT('fleet',this)">&#128667; Fleet</button>
+      <button class="rtab" onclick="switchRT('vehicle',this)">&#128663; By Vehicle</button>
+      <button class="rtab" onclick="switchRT('employee',this)">&#128100; By Employee</button>
+      <button class="rtab" onclick="switchRT('damage',this)">&#128165; Damage & Cost</button>
+      <button class="rtab" onclick="switchRT('issues',this)">&#128228; Issuances</button>
+    </div>
+    <div class="ebtns">
+      <button class="btn btn-b" onclick="exportCSV()">&#8595; Export CSV</button>
+      <button class="btn" onclick="printFullReport()">&#128424; Print PDF</button>
+      <button class="btn btn-r" onclick="clearRecs()" style="margin-left:auto">&#128465; Clear all</button>
+    </div>
+    <div class="rv on" id="rv-fleet">
+      <div class="card">
+        <div class="ch"><div class="ci">&#128667;</div><div><h2>Fleet summary</h2></div></div>
+        <div style="padding:12px 14px"><div class="fbar">
+          <input type="text" id="fleet_q" placeholder="Search plate, name, dept..." oninput="renderFleet()"/>
+          <select id="fleet_f" onchange="renderFleet()"><option value="">All</option><option value="clean">Clean</option><option value="damage">Damage</option><option value="charge">Charges</option></select>
+        </div></div>
+        <div class="tw"><table class="rtbl"><thead><tr><th>Ref</th><th>Date</th><th>Asset/Plate</th><th>Returner</th><th>Dept</th><th>KM</th><th>Issues</th><th>SAR</th><th>Status</th><th></th></tr></thead><tbody id="fleet_tb"></tbody></table></div>
+        <div id="fleet_empty" style="display:none;text-align:center;padding:2rem;color:var(--g4);font-size:13px">No inspection records yet.</div>
+      </div>
+    </div>
+    <div class="rv" id="rv-vehicle">
+      <div class="card">
+        <div class="ch"><div class="ci">&#128663;</div><div><h2>Vehicle history</h2></div></div>
+        <div style="padding:12px 14px"><div class="fbar"><select id="veh_sel" onchange="renderVehicle()" style="min-width:200px"><option value="">- Select vehicle -</option></select></div></div>
+        <div id="veh_det"></div>
+      </div>
+    </div>
+    <div class="rv" id="rv-employee">
+      <div class="card">
+        <div class="ch"><div class="ci">&#128100;</div><div><h2>Employee history</h2></div></div>
+        <div style="padding:12px 14px"><div class="fbar"><select id="emp_sel" onchange="renderEmployee()" style="min-width:220px"><option value="">- Select employee -</option></select></div></div>
+        <div id="emp_det"></div>
+      </div>
+    </div>
+    <div class="rv" id="rv-damage">
+      <div class="card">
+        <div class="ch"><div class="ci">&#128165;</div><div><h2>Damage & cost recovery</h2></div></div>
+        <div class="tw"><table class="rtbl"><thead><tr><th>Ref</th><th>Date</th><th>Vehicle</th><th>Employee</th><th>Dept</th><th>Issues</th><th>SAR</th><th>Recovery</th><th>Status</th></tr></thead><tbody id="dmg_tb"></tbody></table></div>
+        <div id="dmg_empty" style="display:none;text-align:center;padding:2rem;color:var(--g4)">No damage records.</div>
+      </div>
+    </div>
+    <div class="rv" id="rv-issues">
+      <div class="card">
+        <div class="ch"><div class="ci">&#128228;</div><div><h2>Issuance records</h2></div></div>
+        <div style="padding:12px 14px"><div class="fbar"><input type="text" id="iss_q" placeholder="Search plate, name..." oninput="renderIssuances()"/></div></div>
+        <div class="tw"><table class="rtbl"><thead><tr><th>Ref</th><th>Date issued</th><th>Exp. return</th><th>Asset/Plate</th><th>Employee</th><th>Dept</th><th>Purpose</th><th>Status</th></tr></thead><tbody id="iss_tb"></tbody></table></div>
+        <div id="iss_empty" style="display:none;text-align:center;padding:2rem;color:var(--g4)">No issuance records yet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="movl" id="rec_modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="mhdr"><h3 id="modal_t">Detail</h3><button class="mclose" onclick="closeModal()">&#x2715;</button></div>
+    <div class="mbody" id="modal_b"></div>
+  </div>
+</div>
+<script>
+var ACC=["Spare wheel","Wheel spanner","Jack","Compressor","Tools kit","Floor mats front","Floor mats rear","Fire extinguisher","First aid kit","Reflective triangles x2","Tow rope","12V socket","Safety vest","Registration Istimara","Insurance cert","Vehicle manual","Dashcam GPS","Fuel card","Parking card","Company sticker"];
+var ZONES=["Front bumper","Hood bonnet","Front windscreen","Roof","Rear windscreen","Rear bumper","Trunk tailgate","Front left door","Front right door","Rear left door","Rear right door","Left front fender","Right front fender","Left rear quarter","Right rear quarter","Left side mirror","Right side mirror","Left sill","Right sill","FL headlight","FR headlight","RL taillight","RR taillight","Undercarriage"];
+var TIRE_R=[{l:"Tread depth",o:["OK","Low","Bald - replace"]},{l:"Sidewall",o:["OK","Cut crack","Bulge dangerous"]},{l:"Rim condition",o:["OK","Dented","Scratched","Cracked"]},{l:"Tire pressure",o:["OK","Low"]},{l:"Lug nuts",o:["All present","Missing"]},{l:"Brake pads",o:["OK","Worn","Critical"]},{l:"Brake fluid",o:["OK","Low"]},{l:"Handbrake",o:["OK","Faulty"]}];
+var INT_ITEMS=["Front carpet","Rear carpet","Driver seat","Passenger seat","Rear seats","Headliner","Door panels","Dashboard","Steering wheel","Gear knob","Center console","Glove box","Sun visors","Seat belts","Interior lights","Air vents","Infotainment","Horn","Windows","Interior mirror"];
+var INT_C=["Good","Worn","Stained","Torn ripped","Cracked","Broken","Missing"];
+var CLN_R=[{l:"Exterior wash",o:["Clean","Acceptable","Dirty"]},{l:"Interior cleanliness",o:["Clean","Acceptable","Dirty"]},{l:"Odour",o:["None","Smoke","Food","Chemical","Other"]},{l:"Garbage left",o:["No","Yes"]},{l:"Deep clean required",o:["No","Yes"]},{l:"Fuel vs policy min half",o:["Met policy","Below chargeable"]}];
+var DOCS=["Vehicle registration Istimara","Third party insurance","Comprehensive insurance","MVPI periodic inspection","Company vehicle sticker","Load capacity cert trucks buses","Saher fines clear","Client gate pass"];
+
+var RECORDS=[];var ISSUANCES=[];
+var curStep=1;var TOT=6;var doneSteps={};var photos={};
+
+function switchPage(p){
+  document.querySelectorAll(".page").forEach(function(e){e.classList.remove("on");});
+  document.querySelectorAll(".tn").forEach(function(e){e.classList.remove("on");});
+  document.getElementById("page-"+p).classList.add("on");
+  document.getElementById("nav-"+p).classList.add("on");
+  document.getElementById("bnav").style.display=p==="inspect"?"flex":"none";
+}
+
+// UNIVERSAL BUTTON GROUP HELPER - works on any .bg container
+function pickBB(grpId,hidId,btn,val){
+  var g=document.getElementById(grpId);
+  if(g) g.querySelectorAll(".bb").forEach(function(b){b.className="bb";});
+  btn.className="bb s";
+  var h=document.getElementById(hidId);if(h)h.value=val;
+}
+function pickFuel(grpId,hidId,btn,val){
+  var g=document.getElementById(grpId);
+  if(g) g.querySelectorAll(".bb").forEach(function(b){b.className="bb";});
+  var c=val==="Full"?"sok":val==="Empty"?"sbd":val==="1/4"?"swn":"s";
+  btn.className="bb "+c;
+  var h=document.getElementById(hidId);if(h)h.value=val;
+}
+function pickViol(val){
+  document.getElementById("vnobtn").className="bb"+(val==="no"?" sok":"");
+  document.getElementById("vyesbtn").className="bb"+(val==="yes"?" swn":"");
+  document.getElementById("r_viol").value=val;
+  document.getElementById("viol_box").style.display=val==="yes"?"block":"none";
+}
+function pickAcc(val){
+  document.getElementById("anobtn").className="bb"+(val==="no"?" sok":"");
+  document.getElementById("ayesbtn").className="bb"+(val==="yes"?" sbd":"");
+  document.getElementById("r_acc").value=val;
+  document.getElementById("acc_box").style.display=val==="yes"?"block":"none";
+}
+
+// DOM HELPER: create a small button
+function mkBtn(text,id,cls){
+  var b=document.createElement("button");
+  b.type="button";b.textContent=text;b.className="bbs"+(cls?" "+cls:"");
+  if(id)b.id=id;return b;
+}
+
+// ── ACCESSORIES ─────────────────────────────────────────
+function buildAcc(){
+  var tb=document.getElementById("acc_tb");tb.innerHTML="";
+  ACC.forEach(function(a,i){
+    var tr=document.createElement("tr");
+    // Name
+    var t0=document.createElement("td");t0.style.cssText="font-weight:500;font-size:12px";t0.textContent=a;tr.appendChild(t0);
+    // Issued
+    tr.appendChild(mkToggle2(i,"ai","y","n","Yes","No","sok","sbd",function(idx,v){accLbl(idx);}));
+    // Returned
+    tr.appendChild(mkToggle2(i,"ar","y","n","Yes","Missing","sok","sbd",function(idx,v){accLbl(idx);}));
+    // Condition
+    tr.appendChild(mkToggle3(i,"ac","good","dmg","na","Good","Damaged","N/A","sok","swn","",function(idx,v){accLbl(idx);}));
+    // Liable
+    var t4=document.createElement("td");t4.className="c";
+    var sp=document.createElement("span");sp.id="al"+i;sp.className="bdg bbg";sp.textContent="No";
+    t4.appendChild(sp);tr.appendChild(t4);
+    tb.appendChild(tr);
+  });
+}
+function mkToggle2(i,pfx,v1,v2,l1,l2,c1,c2,cb){
+  var td=document.createElement("td");td.className="c";
+  var dv=document.createElement("div");dv.style.cssText="display:flex;gap:4px;justify-content:center";
+  var hid=document.createElement("input");hid.type="hidden";hid.id=pfx+i;hid.value=v1;
+  var b1=mkBtn(l1,pfx+"a"+i,c1);
+  var b2=mkBtn(l2,pfx+"b"+i,"");
+  b1.onclick=function(){b1.className="bbs "+c1;b2.className="bbs";hid.value=v1;cb(i,v1);};
+  b2.onclick=function(){b2.className="bbs "+c2;b1.className="bbs";hid.value=v2;cb(i,v2);};
+  dv.appendChild(b1);dv.appendChild(b2);td.appendChild(dv);td.appendChild(hid);return td;
+}
+function mkToggle3(i,pfx,v1,v2,v3,l1,l2,l3,c1,c2,c3,cb){
+  var td=document.createElement("td");
+  var dv=document.createElement("div");dv.style.cssText="display:flex;gap:4px;flex-wrap:wrap";
+  var hid=document.createElement("input");hid.type="hidden";hid.id=pfx+i;hid.value=v1;
+  var b1=mkBtn(l1,pfx+"a"+i,c1);
+  var b2=mkBtn(l2,pfx+"b"+i,"");
+  var b3=mkBtn(l3,pfx+"c"+i,"");
+  function reset(){b1.className="bbs";b2.className="bbs";b3.className="bbs";}
+  b1.onclick=function(){reset();b1.className="bbs "+c1;hid.value=v1;cb(i,v1);};
+  b2.onclick=function(){reset();b2.className="bbs "+(c2||"");hid.value=v2;cb(i,v2);};
+  b3.onclick=function(){reset();b3.className="bbs "+(c3||"");hid.value=v3;cb(i,v3);};
+  dv.appendChild(b1);dv.appendChild(b2);dv.appendChild(b3);td.appendChild(dv);td.appendChild(hid);return td;
+}
+function accLbl(i){
+  var ret=document.getElementById("ar"+i);var cond=document.getElementById("ac"+i);
+  var el=document.getElementById("al"+i);if(!ret||!cond||!el)return;
+  if(ret.value==="n"){el.className="bdg bbr";el.textContent="Yes - missing";}
+  else if(cond.value==="dmg"){el.className="bdg bba";el.textContent="Review";}
+  else{el.className="bdg bbg";el.textContent="No";}
+}
+
+// ── ZONES ────────────────────────────────────────────────
+function buildZones(){
+  var tb=document.getElementById("ext_tb");tb.innerHTML="";
+  ZONES.forEach(function(z,i){
+    var tr=document.createElement("tr");tr.id="zrow"+i;
+    var t1=document.createElement("td");t1.style.cssText="color:var(--g4);font-size:11px";t1.textContent=i+1;tr.appendChild(t1);
+    var t2=document.createElement("td");t2.style.cssText="font-weight:500;font-size:12px;white-space:nowrap";t2.textContent=z;tr.appendChild(t2);
+    // Code input
+    var t3=document.createElement("td");
+    var inp=document.createElement("input");inp.type="text";inp.id="zc"+i;inp.placeholder="N";
+    inp.style.cssText="width:60px;text-transform:uppercase;font-size:11px;padding:3px 6px;border:1px solid var(--g3);border-radius:6px;font-family:inherit";
+    (function(idx){inp.oninput=function(){zChg(idx);};})(i);
+    t3.appendChild(inp);tr.appendChild(t3);
+    // Severity
+    var t4=document.createElement("td");
+    var dv=document.createElement("div");dv.style.cssText="display:flex;gap:4px";
+    var hid=document.createElement("input");hid.type="hidden";hid.id="zs"+i;hid.value="";
+    var bn=mkBtn("-","zsn"+i,"");var bm=mkBtn("Minor","zsm"+i,"");var bM=mkBtn("Major","zsM"+i,"");
+    function resetSev(){bn.className="bbs";bm.className="bbs";bM.className="bbs";}
+    (function(idx){
+      bn.onclick=function(){resetSev();bn.className="bbs";document.getElementById("zs"+idx).value="";zChg(idx);};
+      bm.onclick=function(){resetSev();bm.className="bbs swn";document.getElementById("zs"+idx).value="minor";zChg(idx);};
+      bM.onclick=function(){resetSev();bM.className="bbs sbd";document.getElementById("zs"+idx).value="major";zChg(idx);};
+    })(i);
+    dv.appendChild(bn);dv.appendChild(bm);dv.appendChild(bM);t4.appendChild(dv);t4.appendChild(hid);tr.appendChild(t4);
+    // Pre-existing
+    var t5=document.createElement("td");t5.className="c";
+    var chk=document.createElement("input");chk.type="checkbox";chk.id="zp"+i;
+    (function(idx){chk.onchange=function(){zChg(idx);};})(i);
+    t5.appendChild(chk);tr.appendChild(t5);
+    // Liable
+    var t6=document.createElement("td");t6.className="c";
+    var sp=document.createElement("span");sp.id="zl"+i;sp.className="bdg bbx";sp.textContent="-";
+    t6.appendChild(sp);tr.appendChild(t6);
+    tb.appendChild(tr);
+  });
+}
+function zChg(i){
+  var ci=document.getElementById("zc"+i);var pi=document.getElementById("zp"+i);
+  var si=document.getElementById("zs"+i);var el=document.getElementById("zl"+i);var row=document.getElementById("zrow"+i);
+  if(!ci||!el||!row)return;
+  var code=ci.value.toUpperCase();var pre=pi?pi.checked:false;var sev=si?si.value:"";
+  row.className="";
+  if(code&&code!=="N"&&code!==""){
+    row.className=sev==="major"?"rmaj":"rdmg";
+    el.className=pre?"bdg bbx":"bdg bbr";el.textContent=pre?"Pre-existing":"User liable";
+  }else{el.className="bdg bbx";el.textContent="-";}
+}
+
+// ── TIRES ────────────────────────────────────────────────
+function buildTires(){
+  var tb=document.getElementById("tire_tb");tb.innerHTML="";
+  TIRE_R.forEach(function(t,i){
+    var tr=document.createElement("tr");
+    var t0=document.createElement("td");t0.style.cssText="font-weight:500;font-size:12px";t0.textContent=t.l;tr.appendChild(t0);
+    for(var p=0;p<5;p++){
+      (function(pi){
+        var td=document.createElement("td");td.className="c";
+        var dv=document.createElement("div");dv.style.cssText="display:flex;flex-direction:column;gap:3px;align-items:center";
+        var hid=document.createElement("input");hid.type="hidden";hid.id="trv"+i+"_"+pi;hid.value=t.o[0];
+        var btns=[];
+        t.o.forEach(function(opt,oi){
+          var isBad=opt.toLowerCase().indexOf("bald")>=0||opt.toLowerCase().indexOf("critical")>=0||opt.toLowerCase().indexOf("dangerous")>=0||opt.toLowerCase().indexOf("cracked")>=0;
+          var cls=oi===0?"sok":isBad?"sbd":"swn";
+          var btn=mkBtn(opt,"tp"+i+"_"+pi+"_"+oi,oi===0?"sok":"");
+          (function(b,c,o,ri){
+            b.onclick=function(){
+              btns.forEach(function(x){x.className="bbs";});
+              b.className="bbs "+c;
+              document.getElementById("trv"+ri+"_"+pi).value=TIRE_R[ri].o[o];
+            };
+          })(btn,cls,oi,i);
+          btns.push(btn);dv.appendChild(btn);
+        });
+        td.appendChild(dv);td.appendChild(hid);tr.appendChild(td);
+      })(p);
+    }
+    // Issue column
+    var tic=document.createElement("td");
+    var divI=document.createElement("div");divI.style.cssText="display:flex;flex-direction:column;gap:3px";
+    var hidI=document.createElement("input");hidI.type="hidden";hidI.id="tiv"+i;hidI.value="";
+    var b0=mkBtn("No issue","ti0_"+i,"sok");
+    var b1=mkBtn("Minor","ti1_"+i,"");
+    var b2=mkBtn("Major","ti2_"+i,"");
+    function resetTI(){b0.className="bbs";b1.className="bbs";b2.className="bbs";}
+    (function(hid){
+      b0.onclick=function(){resetTI();b0.className="bbs sok";hid.value="";};
+      b1.onclick=function(){resetTI();b1.className="bbs swn";hid.value="minor";};
+      b2.onclick=function(){resetTI();b2.className="bbs sbd";hid.value="major";};
+    })(hidI);
+    divI.appendChild(b0);divI.appendChild(b1);divI.appendChild(b2);
+    tic.appendChild(divI);tic.appendChild(hidI);tr.appendChild(tic);
+    tb.appendChild(tr);
+  });
+}
+
+// ── INTERIOR ─────────────────────────────────────────────
+function buildInt(){
+  var tb=document.getElementById("int_tb");tb.innerHTML="";
+  INT_ITEMS.forEach(function(item,i){
+    var tr=document.createElement("tr");
+    var t0=document.createElement("td");t0.style.cssText="font-weight:500;font-size:12px";t0.textContent=item;tr.appendChild(t0);
+    // Condition buttons
+    var tc=document.createElement("td");
+    var dc=document.createElement("div");dc.style.cssText="display:flex;flex-wrap:wrap;gap:3px";
+    var hic=document.createElement("input");hic.type="hidden";hic.id="icv"+i;hic.value=INT_C[0];
+    var cbtns=[];
+    INT_C.forEach(function(c,ci){
+      var cls=ci===0?"sok":ci>=5?"sbd":"swn";
+      var btn=mkBtn(c,"icb"+i+"_"+ci,ci===0?"sok":"");
+      (function(b,cc,ccc){
+        b.onclick=function(){cbtns.forEach(function(x){x.className="bbs";});b.className="bbs "+cc;hic.value=ccc;};
+      })(btn,cls,c);
+      cbtns.push(btn);dc.appendChild(btn);
+    });
+    tc.appendChild(dc);tc.appendChild(hic);tr.appendChild(tc);
+    // Pre-existing
+    var tp=document.createElement("td");tp.className="c";
+    var chkp=document.createElement("input");chkp.type="checkbox";chkp.id="ip"+i;tp.appendChild(chkp);tr.appendChild(tp);
+    // Liable
+    var tl=document.createElement("td");tl.className="c";
+    var chkl=document.createElement("input");chkl.type="checkbox";chkl.id="il"+i;tl.appendChild(chkl);tr.appendChild(tl);
+    // Notes
+    var tn=document.createElement("td");
+    var ni=document.createElement("input");ni.type="text";ni.id="in"+i;ni.placeholder="Notes...";
+    ni.style.cssText="width:100px;font-size:11px;padding:3px 6px;border:1px solid var(--g3);border-radius:6px;font-family:inherit";
+    tn.appendChild(ni);tr.appendChild(tn);
+    tb.appendChild(tr);
+  });
+  // Cleanliness
+  var ct=document.getElementById("cln_tb");ct.innerHTML="";
+  CLN_R.forEach(function(c,i){
+    var tr=document.createElement("tr");
+    var t0=document.createElement("td");t0.style.cssText="font-weight:500;font-size:12px";t0.textContent=c.l;tr.appendChild(t0);
+    var tc=document.createElement("td");
+    var dc=document.createElement("div");dc.style.cssText="display:flex;flex-wrap:wrap;gap:3px";
+    var hic=document.createElement("input");hic.type="hidden";hic.id="clv"+i;hic.value=c.o[0];
+    var cbtns=[];
+    c.o.forEach(function(opt,oi){
+      var cls=oi===0?"sok":oi===c.o.length-1?"sbd":"swn";
+      var btn=mkBtn(opt,"clb"+i+"_"+oi,oi===0?"sok":"");
+      (function(b,cc,v){
+        b.onclick=function(){cbtns.forEach(function(x){x.className="bbs";});b.className="bbs "+cc;hic.value=v;};
+      })(btn,cls,opt);
+      cbtns.push(btn);dc.appendChild(btn);
+    });
+    tc.appendChild(dc);tc.appendChild(hic);tr.appendChild(tc);
+    var tch=document.createElement("td");tch.className="c";
+    var chk=document.createElement("input");chk.type="checkbox";chk.id="cc"+i;tch.appendChild(chk);tr.appendChild(tch);
+    ct.appendChild(tr);
+  });
+}
+
+// ── DOCUMENT COMPLIANCE ────────────────────────────────────
+function buildMech(){
+  var dt=document.getElementById("doc_tb");dt.innerHTML="";
+  DOCS.forEach(function(item,i){
+    var tr=document.createElement("tr");
+    var t0=document.createElement("td");t0.style.cssText="font-weight:500;font-size:12px";t0.textContent=item;tr.appendChild(t0);
+    var td=document.createElement("td");
+    var dd=document.createElement("div");dd.style.cssText="display:flex;gap:4px;flex-wrap:wrap";
+    var hid=document.createElement("input");hid.type="hidden";hid.id="dcval"+i;hid.value="valid";
+    var bv=mkBtn("Valid","dcv"+i,"sok");
+    var be=mkBtn("Expired","dce"+i,"");
+    var bm=mkBtn("Missing","dcm"+i,"");
+    var bn=mkBtn("N/A","dcn"+i,"");
+    function resetD(){bv.className="bbs";be.className="bbs";bm.className="bbs";bn.className="bbs";}
+    (function(h){
+      bv.onclick=function(){resetD();bv.className="bbs sok";h.value="valid";};
+      be.onclick=function(){resetD();be.className="bbs swn";h.value="expired";};
+      bm.onclick=function(){resetD();bm.className="bbs sbd";h.value="missing";};
+      bn.onclick=function(){resetD();bn.className="bbs";h.value="na";};
+    })(hid);
+    dd.appendChild(bv);dd.appendChild(be);dd.appendChild(bm);dd.appendChild(bn);td.appendChild(dd);td.appendChild(hid);tr.appendChild(td);
+    var tx=document.createElement("td");
+    var dx=document.createElement("input");dx.type="date";dx.id="dx"+i;
+    dx.style.cssText="font-size:12px;padding:3px 6px;border:1px solid var(--g3);border-radius:6px;font-family:inherit";
+    tx.appendChild(dx);tr.appendChild(tx);
+    var tr2=document.createElement("td");tr2.className="c";
+    var chk=document.createElement("input");chk.type="checkbox";chk.id="dr"+i;chk.checked=true;
+    tr2.appendChild(chk);tr.appendChild(tr2);
+    dt.appendChild(tr);
+  });
+}
+
+// ── PHOTOS ───────────────────────────────────────────────
+function handlePhoto(input,gid,lbl){
+  Array.from(input.files||[]).forEach(function(f){
+    var r=new FileReader();
+    r.onload=function(e){addPh(gid,e.target.result,lbl);};
+    r.readAsDataURL(f);
+  });input.value="";
+}
+function addPh(gid,url,lbl){
+  if(!photos[gid])photos[gid]=[];
+  photos[gid].push({url:url,lbl:lbl,ts:new Date().toLocaleTimeString()});
+  renderPh(gid);
+}
+function renderPh(gid){
+  var g=document.getElementById(gid);if(!g)return;
+  g.querySelectorAll(".pht").forEach(function(e){e.remove();});
+  (photos[gid]||[]).forEach(function(p,i){
+    var d=document.createElement("div");d.className="pht";
+    var img=document.createElement("img");img.src=p.url;d.appendChild(img);
+    var del=document.createElement("div");del.className="phd";del.textContent="x";
+    (function(idx,id){del.onclick=function(){delPh(id,idx);};})(i,gid);
+    d.appendChild(del);
+    var lbl=document.createElement("div");lbl.className="phl";lbl.textContent=p.lbl+" #"+(i+1);d.appendChild(lbl);
+    g.insertBefore(d,g.firstChild);
+  });
+}
+function delPh(gid,i){if(photos[gid])photos[gid].splice(i,1);renderPh(gid);}
+function allPh(){var a=[];Object.values(photos).forEach(function(arr){arr.forEach(function(p){a.push(p);});});return a;}
+
+function buildExtPh(){
+  var c=document.getElementById("ext_pzones");if(!c)return;c.innerHTML="";
+  var dmgd=[];
+  ZONES.forEach(function(z,i){
+    var el=document.getElementById("zc"+i);
+    if(el&&el.value&&el.value.toUpperCase()!=="N"&&el.value!=="")dmgd.push(i);
+  });
+  var show=[];
+  [0,1,2,5,6,7,8,9,10].concat(dmgd).forEach(function(i){if(show.indexOf(i)<0)show.push(i);});
+  show.forEach(function(idx){
+    var gid="pgz"+idx;if(!photos[gid])photos[gid]=[];
+    var isDmg=dmgd.indexOf(idx)>=0;
+    var wrap=document.createElement("div");wrap.style.marginBottom="14px";
+    var lbl=document.createElement("div");lbl.style.cssText="font-size:12px;font-weight:600;color:var(--g7);margin-bottom:6px";
+    lbl.textContent=(isDmg?"[!] ":"[+] ")+"Zone "+(idx+1)+": "+ZONES[idx];
+    wrap.appendChild(lbl);
+    var grid=document.createElement("div");grid.id=gid;grid.className="phgrid";wrap.appendChild(grid);
+    var row=document.createElement("div");row.style.cssText="display:flex;gap:7px;margin-top:5px";
+    // Camera
+    var lCam=document.createElement("label");lCam.className="pha";
+    var spanCam=document.createElement("span");spanCam.textContent="[C]";
+    var inCam=document.createElement("input");inCam.type="file";inCam.accept="image/*";inCam.setAttribute("capture","environment");inCam.style.display="none";
+    (function(id,n){inCam.onchange=function(){handlePhoto(this,id,"Zone "+n);};})(gid,idx+1);
+    lCam.appendChild(spanCam);lCam.appendChild(document.createTextNode("Camera"));lCam.appendChild(inCam);
+    // Gallery
+    var lGal=document.createElement("label");lGal.className="pha";
+    var spanGal=document.createElement("span");spanGal.textContent="[G]";
+    var inGal=document.createElement("input");inGal.type="file";inGal.accept="image/*";inGal.style.display="none";
+    (function(id,n){inGal.onchange=function(){handlePhoto(this,id,"Zone "+n);};})(gid,idx+1);
+    lGal.appendChild(spanGal);lGal.appendChild(document.createTextNode("Gallery"));lGal.appendChild(inGal);
+    row.appendChild(lCam);row.appendChild(lGal);wrap.appendChild(row);
+    c.appendChild(wrap);renderPh(gid);
+  });
+}
+
+// ── STEP NAVIGATION ──────────────────────────────────────
+function updateNav(){
+  var pct=Math.round(curStep/TOT*100);
+  document.getElementById("prog").style.width=pct+"%";
+  document.getElementById("btn_back").style.display=curStep>1?"flex":"none";
+  var nb=document.getElementById("btn_next");
+  if(curStep===TOT){nb.textContent="Submit inspection";nb.className="btn btn-g";}
+  else{nb.textContent="Continue";nb.className="btn btn-n";}
+  if(curStep>TOT)document.getElementById("bnav").style.display="none";
+  for(var i=1;i<=TOT;i++){
+    var t=document.getElementById("tab"+i);if(!t)continue;
+    t.className="stab"+(i===curStep?" on":doneSteps[i]?" dn":"");
+  }
+}
+function showSec(n){
+  document.querySelectorAll("#page-inspect .sec").forEach(function(e){e.classList.remove("on");});
+  var el=document.getElementById(n>TOT?"sec_done":"sec"+n);
+  if(el)el.classList.add("on");
+}
+function nextStep(){
+  if(curStep===TOT){submitInsp();return;}
+  if(curStep===5)buildSum();
+  if(curStep===3)setTimeout(buildExtPh,200);
+  doneSteps[curStep]=true;curStep++;
+  showSec(curStep);updateNav();window.scrollTo(0,0);
+}
+function prevStep(){if(curStep>1){curStep--;showSec(curStep);updateNav();window.scrollTo(0,0);}}
+function goStep(n){
+  if(n<=curStep||doneSteps[n-1]||n===1){
+    if(n===6&&!doneSteps[5])buildSum();
+    if(n===4)setTimeout(buildExtPh,200);
+    curStep=n;showSec(n);updateNav();window.scrollTo(0,0);
+  }
+}
+
+// ── SUMMARY ──────────────────────────────────────────────
+function buildSum(){
+  var iss=[];
+  ACC.forEach(function(a,i){
+    var ret=document.getElementById("ar"+i);var cond=document.getElementById("ac"+i);
+    if(ret&&ret.value==="n")iss.push({d:"Missing: "+a,c:"Missing accessory",l:true});
+    else if(cond&&cond.value==="dmg")iss.push({d:"Damaged: "+a,c:"Damaged accessory",l:false});
+  });
+  ZONES.forEach(function(z,i){
+    var ci=document.getElementById("zc"+i);var pi=document.getElementById("zp"+i);var si=document.getElementById("zs"+i);
+    if(!ci)return;
+    var code=ci.value.toUpperCase();var pre=pi?pi.checked:false;var sev=si?si.value:"";
+    if(code&&code!=="N"&&code!=="")iss.push({d:z+": "+code+(sev?" ("+sev+")":""),c:"Body damage",l:!pre});
+  });
+  TIRE_R.forEach(function(t,i){var v=document.getElementById("tiv"+i);if(v&&v.value&&v.value!=="")iss.push({d:t.l+": "+v.value,c:"Tire brake",l:false});});
+  INT_ITEMS.forEach(function(item,i){
+    var v=document.getElementById("icv"+i);var l=document.getElementById("il"+i);
+    if(v&&v.value!==INT_C[0])iss.push({d:"Interior "+item+": "+v.value,c:"Interior",l:l?l.checked:false});
+  });
+  DOCS.forEach(function(d,i){
+    var v=document.getElementById("dcval"+i);
+    if(v&&(v.value==="expired"||v.value==="missing"))iss.push({d:"Document "+v.value+": "+d,c:"Compliance",l:false});
+  });
+  var vs=document.getElementById("viol_s");var vn=document.getElementById("viol_n");var vr=document.getElementById("r_viol");
+  var vAmt=vs?parseFloat(vs.value||0):0;
+  if(vr&&vr.value==="yes"&&vAmt>0)iss.push({d:"Traffic violations ("+(vn?vn.value:0)+")",c:"Violation",l:true,dc:vAmt});
+  var ra=document.getElementById("r_acc");var ar=document.getElementById("acc_ref");
+  if(ra&&ra.value==="yes")iss.push({d:"Accident ref: "+(ar?ar.value||"Pending":"Pending"),c:"Incident",l:false});
+  window._iss=iss;
+  var liable=iss.filter(function(x){return x.l;}).length;
+  var dmg=iss.filter(function(x){return x.c==="Body damage";}).length;
+  var ph=allPh().length;
+
+  var h="<div class='mets'>"
+    +"<div class='met'><div class='mv "+(iss.length>0?"a":"g")+"'>"+iss.length+"</div><div class='ml'>Issues</div></div>"
+    +"<div class='met'><div class='mv "+(liable>0?"r":"g")+"'>"+liable+"</div><div class='ml'>Liable</div></div>"
+    +"<div class='met'><div class='mv "+(dmg>0?"a":"g")+"'>"+dmg+"</div><div class='ml'>Body damage</div></div>"
+    +"<div class='met'><div class='mv b'>"+ph+"</div><div class='ml'>Photos</div></div></div>";
+
+  var allph=allPh();
+  if(allph.length>0){
+    h+="<div class='card' style='margin-bottom:1rem'><div class='ch'><div class='ci'>&#128247;</div><div><h2>Photos ("+allph.length+")</h2></div></div><div style='padding:14px 18px'><div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:7px'>";
+    allph.forEach(function(p){h+="<div style='position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--g2)'><img src='"+p.url+"' style='width:100%;aspect-ratio:1;object-fit:cover;display:block'/><div style='position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.55);color:#fff;font-size:8px;padding:2px 4px;text-align:center'>"+p.lbl+"</div></div>";});
+    h+="</div></div></div>";
+  }
+
+  if(iss.length>0){
+    h+="<div class='card' style='margin-bottom:1rem'><div class='ch'><div class='ci'>&#128176;</div><div><h2>Damage cost and liability</h2><p>Enter SAR for each chargeable item</p></div></div><div style='padding:0'><div class='tw'><table class='ctbl' style='font-size:12px'><thead><tr><th>Issue</th><th>Category</th><th>Liable?</th><th>Cost SAR</th></tr></thead><tbody>";
+    iss.forEach(function(x,i){
+      var lb=x.l?"<span class='bdg bbr'>Yes</span>":"<span class='bdg bbx'>Review</span>";
+      h+="<tr><td>"+x.d+"</td><td><span class='bdg bbl'>"+x.c+"</span></td><td>"+lb+"</td><td><input type='number' class='cinp' id='cost"+i+"' value='"+(x.dc||"")+"' placeholder='0.00' min='0' step='0.01' oninput='calcTot("+iss.length+")'/></td></tr>";
+    });
+    h+="</tbody></table></div><div class='ctot'><span>Total deductible SAR</span><span id='cgrand' style='color:var(--rd);font-size:18px'>0.00</span></div></div></div>";
+  }else{
+    h+="<div class='al alo'>Vehicle returned in good order. No issues flagged.</div>";
+  }
+
+  h+="<div class='card' style='margin-bottom:1rem'><div class='ch'><div class='ci'>&#128203;</div><div><h2>Overall assessment</h2></div></div><div class='cb'><div class='g2' style='margin-bottom:11px'>";
+  h+="<div class='fld'><label>Overall condition</label><div class='bg' id='sov_bg'><button class='bb' type='button' onclick='pickBB(\"sov_bg\",\"s_ov\",this,\"Excellent\")'>Excellent</button><button class='bb' type='button' onclick='pickBB(\"sov_bg\",\"s_ov\",this,\"Good\")'>Good</button><button class='bb swn' type='button' onclick='pickBB(\"sov_bg\",\"s_ov\",this,\"Fair\")'>Fair</button><button class='bb sbd' type='button' onclick='pickBB(\"sov_bg\",\"s_ov\",this,\"Poor\")'>Poor</button></div><input type='hidden' id='s_ov' value=''/></div>";
+  h+="<div class='fld'><label>Ready for re-deployment?</label><div class='bg' id='srd_bg'><button class='bb' type='button' onclick='pickBB(\"srd_bg\",\"s_rd\",this,\"Yes\")'>Yes</button><button class='bb' type='button' onclick='pickBB(\"srd_bg\",\"s_rd\",this,\"After cleaning\")'>After cleaning</button><button class='bb sbd' type='button' onclick='pickBB(\"srd_bg\",\"s_rd\",this,\"No workshop\")'>No - workshop</button></div><input type='hidden' id='s_rd' value=''/></div>";
+  h+="<div class='fld'><label>Recovery method</label><div class='bg' id='src_bg'><button class='bb' type='button' onclick='pickBB(\"src_bg\",\"s_rc\",this,\"Salary deduction\")'>Salary deduction</button><button class='bb' type='button' onclick='pickBB(\"src_bg\",\"s_rc\",this,\"Invoice to dept\")'>Invoice to dept</button><button class='bb' type='button' onclick='pickBB(\"src_bg\",\"s_rc\",this,\"Insurance\")'>Insurance</button><button class='bb' type='button' onclick='pickBB(\"src_bg\",\"s_rc\",this,\"No charge\")'>No charge</button></div><input type='hidden' id='s_rc' value=''/></div>";
+  h+="<div class='fld'><label>Workshop WO ref</label><input type='text' id='s_wo' placeholder='WO number if raised'/></div></div>";
+  h+="<div class='fld'><label>Remarks</label><textarea id='s_rm' placeholder='Additional observations...'></textarea></div></div></div>";
+
+  // Signatures
+  h+="<div class='card'><div class='ch'><div class='ci'>&#9998;</div><div><h2>Signatures</h2></div></div><div class='cb'><div class='sig-grid'>";
+  ["Returner","Transport officer","Transport supervisor","HR Finance if deduction"].forEach(function(lbl,i){
+    h+="<div><div class='slbl'>"+lbl+"</div><div class='swrap'><canvas id='sg"+i+"c' width='280' height='75'></canvas></div><span class='sclr' onclick='clrSig("+i+")'>Clear</span><div style='margin-top:5px'><input type='text' id='sg"+i+"n' placeholder='Print name' style='width:100%;padding:6px 8px;border:1px solid var(--g3);border-radius:var(--rr);font-size:12px;font-family:inherit'/></div></div>";
+  });
+  h+="</div><p style='font-size:11px;color:var(--g4);margin-top:1rem;text-align:center'>I certify this assessment is accurate.</p></div></div>";
+
+  document.getElementById("sec7c").innerHTML=h;
+  window._issN=iss.length;window._liaN=liable;
+  setTimeout(initSigs,100);setTimeout(function(){calcTot(iss.length);},100);
+}
+
+function calcTot(n){
+  var t=0;for(var i=0;i<n;i++){var e=document.getElementById("cost"+i);if(e)t+=parseFloat(e.value||0);}
+  var e=document.getElementById("cgrand");if(e)e.textContent=t.toFixed(2);window._tot=t;
+}
+
+function initSigs(){
+  for(var i=0;i<4;i++){
+    (function(idx){
+      var c=document.getElementById("sg"+idx+"c");if(!c)return;
+      var ctx=c.getContext("2d");ctx.strokeStyle="#0F2240";ctx.lineWidth=2;ctx.lineCap="round";
+      var dr=false,lx=0,ly=0;
+      function pos(e){var r=c.getBoundingClientRect();var sx=c.width/r.width,sy=c.height/r.height;var s=e.touches?e.touches[0]:e;return{x:(s.clientX-r.left)*sx,y:(s.clientY-r.top)*sy};}
+      c.onmousedown=function(e){dr=true;var p=pos(e);lx=p.x;ly=p.y;};
+      c.onmousemove=function(e){if(!dr)return;var p=pos(e);ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p.x,p.y);ctx.stroke();lx=p.x;ly=p.y;};
+      c.onmouseup=c.onmouseleave=function(){dr=false;};
+      c.addEventListener("touchstart",function(e){e.preventDefault();dr=true;var p=pos(e);lx=p.x;ly=p.y;});
+      c.addEventListener("touchmove",function(e){e.preventDefault();if(!dr)return;var p=pos(e);ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p.x,p.y);ctx.stroke();lx=p.x;ly=p.y;});
+      c.addEventListener("touchend",function(){dr=false;});
+    })(i);
+  }
+}
+function clrSig(i){var c=document.getElementById("sg"+i+"c");if(c)c.getContext("2d").clearRect(0,0,c.width,c.height);}
+
+function submitInsp(){
+  var ref=document.getElementById("v_ref").value;
+  var tot=window._tot||0;var issues=window._issN||0;var liable=window._liaN||0;var ph=allPh().length;
+  function gv(id){var e=document.getElementById(id);return e?e.value:"";}
+  var rec={
+    ref:ref,date:gv("v_date"),asset:gv("v_asset"),plate:gv("v_plate"),make:gv("v_make"),model:gv("v_model"),
+    vtype:gv("v_type"),year:gv("v_year"),kmIssued:gv("v_kmi"),kmReturn:gv("v_kmr"),kmDriven:gv("v_kmd"),
+    fuelIssued:gv("v_fi"),fuelReturn:gv("v_fr"),location:gv("v_loc"),
+    empName:gv("r_name"),empId:gv("r_eid"),dept:gv("r_dept"),cc:gv("r_cc"),title:gv("r_title"),
+    mobile:gv("r_mob"),site:gv("r_site"),supervisor:gv("r_sup"),dateIssued:gv("r_issued"),
+    daysUsed:gv("r_days"),purpose:gv("r_purpose"),
+    violations:gv("r_viol")==="yes",violCount:gv("viol_n"),violAmt:gv("viol_s"),
+    accident:gv("r_acc")==="yes",accRef:gv("acc_ref"),
+    issueCount:issues,liableCount:liable,totalSAR:tot,photoCount:ph,
+    overall:gv("s_ov"),redeploy:gv("s_rd"),recovery:gv("s_rc"),wo:gv("s_wo"),remarks:gv("s_rm"),
+    issues:window._iss||[],photos:allPh(),submittedAt:new Date().toISOString()
+  };
+  RECORDS.push(rec);
+  ISSUANCES.forEach(function(iss){if((iss.asset===rec.asset||iss.plate===rec.plate)&&iss.status==="Active"){iss.status="Returned";iss.returnRef=ref;iss.returnDate=rec.date;}});
+  document.getElementById("done_ref").textContent=ref;
+  document.getElementById("done_mets").innerHTML=
+    "<div class='met'><div class='mv "+(issues>0?"a":"g")+"'>"+issues+"</div><div class='ml'>Issues</div></div>"+
+    "<div class='met'><div class='mv "+(liable>0?"r":"g")+"'>"+liable+"</div><div class='ml'>Liable</div></div>"+
+    "<div class='met'><div class='mv "+(tot>0?"r":"g")+"'>"+tot.toFixed(2)+"</div><div class='ml'>SAR</div></div>"+
+    "<div class='met'><div class='mv b'>"+ph+"</div><div class='ml'>Photos</div></div>";
+  var ae=document.getElementById("done_alert");
+  if(tot>0)ae.innerHTML="<div class='al alw'>"+tot.toFixed(2)+" SAR pending recovery.</div>";
+  else if(issues>0)ae.innerHTML="<div class='al ali'>"+issues+" issues noted. Monitor flagged items.</div>";
+  else ae.innerHTML="<div class='al alo'>Vehicle returned in good order.</div>";
+  curStep=TOT+1;showSec(curStep);updateNav();window.scrollTo(0,0);
+}
+
+function resetInsp(){
+  if(!confirm("Start new inspection? Current data will be cleared."))return;
+  curStep=1;doneSteps={};photos={};window._iss=[];window._tot=0;window._issN=0;window._liaN=0;
+  buildAcc();buildZones();buildTires();buildInt();buildMech();
+  showSec(1);updateNav();document.getElementById("bnav").style.display="flex";
+  var ref="VCR-"+new Date().getFullYear()+"-"+String(Date.now()).slice(-6);
+  document.getElementById("v_ref").value=ref;
+  var now=new Date();document.getElementById("v_date").valueAsDate=now;
+  document.getElementById("v_time").value=now.toTimeString().slice(0,5);
+}
+
+// ── ISSUANCE ─────────────────────────────────────────────
+function saveIss(){
+  var ref="ISS-"+new Date().getFullYear()+"-"+String(Date.now()).slice(-6);
+  function gv(id){var e=document.getElementById(id);return e?e.value:"";}
+  var rec={ref:ref,date:gv("i_date"),returnDate:gv("i_rdate"),asset:gv("i_asset"),plate:gv("i_plate"),
+    make:gv("i_make"),model:gv("i_model"),vtype:gv("i_type"),year:gv("i_year"),empName:gv("i_name"),
+    empId:gv("i_eid"),dept:gv("i_dept"),cc:gv("i_cc"),title:gv("i_title"),mobile:gv("i_mob"),
+    site:gv("i_site"),supervisor:gv("i_sup"),km:gv("i_km"),fuel:gv("i_fuel"),
+    purpose:gv("i_purpose"),condition:gv("i_cond"),remarks:gv("i_remarks"),
+    status:"Active",submittedAt:new Date().toISOString()};
+  ISSUANCES.push(rec);
+  var el=document.getElementById("iss_conf");el.style.display="block";
+  el.innerHTML="<div class='al alo'>Saved Ref: <strong>"+ref+"</strong>. Vehicle <strong>"+(rec.plate||rec.asset)+"</strong> issued to <strong>"+rec.empName+"</strong>.</div>";
+  ["i_asset","i_plate","i_make","i_model","i_year","i_name","i_eid","i_dept","i_cc","i_title","i_mob","i_site","i_sup","i_km","i_purpose","i_remarks"].forEach(function(id){var e=document.getElementById(id);if(e)e.value="";});
+  initIss();
+}
+
+function matchIss(){
+  var plate=document.getElementById("v_plate")?document.getElementById("v_plate").value.trim():"";
+  var asset=document.getElementById("v_asset")?document.getElementById("v_asset").value.trim():"";
+  var box=document.getElementById("iss_match");if(!box)return;
+  if(!plate&&!asset){box.style.display="none";return;}
+  var m=null;
+  for(var k=0;k<ISSUANCES.length;k++){var iss=ISSUANCES[k];if((iss.plate===plate||iss.asset===asset)&&iss.status==="Active"){m=iss;break;}}
+  if(m){
+    box.style.display="block";
+    box.innerHTML="<div class='al ali'>Matched issuance <strong>"+m.ref+"</strong> issued to <strong>"+m.empName+"</strong> on <strong>"+fmtD(m.date)+"</strong>. <a href='#' onclick='autoFill(\""+m.ref+"\");return false' style='font-weight:700'>Auto-fill details</a></div>";
+    var ri=document.getElementById("r_issued");if(ri&&!ri.value&&m.date){ri.value=m.date;calcDays();}
+  }else{box.style.display="none";}
+}
+function autoFill(ref){
+  var m=null;for(var k=0;k<ISSUANCES.length;k++){if(ISSUANCES[k].ref===ref){m=ISSUANCES[k];break;}}if(!m)return;
+  var map={r_name:"empName",r_eid:"empId",r_dept:"dept",r_cc:"cc",r_title:"title",r_mob:"mobile",r_site:"site",r_sup:"supervisor",r_purpose:"purpose"};
+  Object.keys(map).forEach(function(id){var e=document.getElementById(id);if(e&&m[map[id]])e.value=m[map[id]];});
+  var ri=document.getElementById("r_issued");if(ri&&m.date){ri.value=m.date;calcDays();}
+  var box=document.getElementById("iss_match");if(box)box.innerHTML="<div class='al alo'>Auto-filled from <strong>"+ref+"</strong>.</div>";
+}
+
+// ── REPORTS ──────────────────────────────────────────────
+function switchRT(tab,btn){
+  document.querySelectorAll(".rtab").forEach(function(e){e.classList.remove("on");});
+  document.querySelectorAll(".rv").forEach(function(e){e.classList.remove("on");});
+  btn.classList.add("on");document.getElementById("rv-"+tab).classList.add("on");
+}
+function buildReports(){bRMets();renderFleet();bVSel();bESel();renderDmg();renderIssuances();}
+
+function bRMets(){
+  var tot=RECORDS.reduce(function(s,r){return s+(r.totalSAR||0);},0);
+  var active=ISSUANCES.filter(function(i){return i.status==="Active";}).length;
+  var now=new Date();
+  var od=ISSUANCES.filter(function(i){return i.status==="Active"&&i.returnDate&&new Date(i.returnDate)<now;}).length;
+  document.getElementById("rpt_mets").innerHTML=
+    "<div class='met'><div class='mv b'>"+RECORDS.length+"</div><div class='ml'>Inspections</div></div>"+
+    "<div class='met'><div class='mv a'>"+ISSUANCES.length+"</div><div class='ml'>Issuances</div></div>"+
+    "<div class='met'><div class='mv p'>"+active+"</div><div class='ml'>Vehicles out</div></div>"+
+    "<div class='met'><div class='mv "+(od>0?"r":"g")+"'>"+od+"</div><div class='ml'>Overdue</div></div>";
+}
+
+function renderFleet(){
+  var q=(document.getElementById("fleet_q")?document.getElementById("fleet_q").value:"").toLowerCase();
+  var f=document.getElementById("fleet_f")?document.getElementById("fleet_f").value:"";
+  var recs=RECORDS.filter(function(r){
+    if(q&&JSON.stringify(r).toLowerCase().indexOf(q)<0)return false;
+    if(f==="clean"&&r.issueCount>0)return false;
+    if(f==="damage"&&r.issueCount===0)return false;
+    if(f==="charge"&&(r.totalSAR||0)===0)return false;
+    return true;
+  });
+  var tb=document.getElementById("fleet_tb");tb.innerHTML="";
+  var empty=document.getElementById("fleet_empty");
+  if(recs.length===0){empty.style.display="block";return;}empty.style.display="none";
+  recs.forEach(function(r){
+    var sar=r.totalSAR||0;
+    var sb=sar>0?"<span class='bdg bbr'>Charges</span>":r.issueCount>0?"<span class='bdg bba'>Issues</span>":"<span class='bdg bbg'>Clean</span>";
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td><a href='#' onclick='showDet(\""+r.ref+"\");return false' style='color:var(--bl);font-weight:600'>"+r.ref+"</a></td>"
+      +"<td style='white-space:nowrap'>"+fmtD(r.date)+"</td>"
+      +"<td><strong>"+(r.plate||r.asset)+"</strong><br><span style='color:var(--g4);font-size:11px'>"+r.make+" "+r.model+"</span></td>"
+      +"<td>"+(r.empName||"-")+"<br><span style='color:var(--g4);font-size:11px'>"+(r.empId||"")+"</span></td>"
+      +"<td>"+(r.dept||"-")+"</td><td>"+(r.kmDriven||"-")+"</td>"
+      +"<td class='c'><span class='bdg "+(r.issueCount>0?"bba":"bbg")+"'>"+r.issueCount+"</span></td>"
+      +"<td style='font-weight:600;color:"+(sar>0?"var(--rd)":"var(--g5)")+"'>"+(sar>0?sar.toFixed(2):"-")+"</td>"
+      +"<td>"+sb+"</td>"
+      +"<td><button class='btn' style='padding:4px 10px;font-size:11px' onclick='showDet(\""+r.ref+"\")'>View</button></td>";
+    tb.appendChild(tr);
+  });
+}
+
+function bVSel(){
+  var sel=document.getElementById("veh_sel");var plates=[];
+  RECORDS.concat(ISSUANCES).forEach(function(r){var v=r.plate||r.asset;if(v&&plates.indexOf(v)<0)plates.push(v);});
+  sel.innerHTML="<option value=''>- Select vehicle -</option>"+plates.map(function(p){return "<option value='"+p+"'>"+p+"</option>";}).join("");
+}
+function renderVehicle(){
+  var v=document.getElementById("veh_sel").value;
+  var el=document.getElementById("veh_det");if(!v){el.innerHTML="";return;}
+  var recs=RECORDS.filter(function(r){return r.plate===v||r.asset===v;});
+  var isss=ISSUANCES.filter(function(r){return r.plate===v||r.asset===v;});
+  var totKm=recs.reduce(function(s,r){return s+parseFloat(r.kmDriven||0);},0);
+  var totSAR=recs.reduce(function(s,r){return s+(r.totalSAR||0);},0);
+  var h="<div style='padding:14px 18px'><div class='mets' style='margin-bottom:1rem'>"
+    +"<div class='met'><div class='mv b'>"+recs.length+"</div><div class='ml'>Returns</div></div>"
+    +"<div class='met'><div class='mv a'>"+isss.length+"</div><div class='ml'>Issuances</div></div>"
+    +"<div class='met'><div class='mv p'>"+totKm.toLocaleString()+" km</div><div class='ml'>Total KM</div></div>"
+    +"<div class='met'><div class='mv "+(totSAR>0?"r":"g")+"'>"+(totSAR>0?totSAR.toFixed(2):"0")+"</div><div class='ml'>Total SAR</div></div></div>"
+    +"<div class='tw'><table class='rtbl'><thead><tr><th>Ref</th><th>Date</th><th>Employee</th><th>Dept</th><th>Purpose</th><th>Status</th></tr></thead><tbody>";
+  if(!isss.length)h+="<tr><td colspan='6' style='text-align:center;color:var(--g4);padding:1rem'>No issuance records</td></tr>";
+  isss.forEach(function(r){h+="<tr><td>"+r.ref+"</td><td>"+fmtD(r.date)+"</td><td>"+(r.empName||"-")+"</td><td>"+(r.dept||"-")+"</td><td>"+(r.purpose||"-")+"</td><td>"+(r.status==="Active"?"<span class='bdg bba'>Active</span>":"<span class='bdg bbg'>Returned</span>")+"</td></tr>";});
+  h+="</tbody></table></div><div class='tw' style='margin-top:12px'><table class='rtbl'><thead><tr><th>Ref</th><th>Date</th><th>Returner</th><th>KM</th><th>Issues</th><th>SAR</th><th>Condition</th></tr></thead><tbody>";
+  if(!recs.length)h+="<tr><td colspan='7' style='text-align:center;color:var(--g4);padding:1rem'>No return records</td></tr>";
+  recs.forEach(function(r){h+="<tr><td><a href='#' onclick='showDet(\""+r.ref+"\");return false' style='color:var(--bl);font-weight:600'>"+r.ref+"</a></td><td>"+fmtD(r.date)+"</td><td>"+(r.empName||"-")+"</td><td>"+(r.kmDriven||"-")+"</td><td class='c'><span class='bdg "+(r.issueCount>0?"bba":"bbg")+"'>"+r.issueCount+"</span></td><td style='font-weight:600;color:"+((r.totalSAR||0)>0?"var(--rd)":"var(--g5)")+'">'+ ((r.totalSAR||0)>0?r.totalSAR.toFixed(2):"-")+"</td><td>"+(r.overall||"-")+"</td></tr>";});
+  h+="</tbody></table></div></div>";
+  el.innerHTML=h;
+}
+
+function bESel(){
+  var sel=document.getElementById("emp_sel");var emps=[];
+  RECORDS.concat(ISSUANCES).forEach(function(r){if(r.empName&&emps.indexOf(r.empName)<0)emps.push(r.empName);});
+  sel.innerHTML="<option value=''>- Select employee -</option>"+emps.map(function(e){return "<option value='"+e+"'>"+e+"</option>";}).join("");
+}
+function renderEmployee(){
+  var v=document.getElementById("emp_sel").value;
+  var el=document.getElementById("emp_det");if(!v){el.innerHTML="";return;}
+  var recs=RECORDS.filter(function(r){return r.empName===v;});
+  var totSAR=recs.reduce(function(s,r){return s+(r.totalSAR||0);},0);
+  var viols=recs.filter(function(r){return r.violations;}).length;
+  var accs=recs.filter(function(r){return r.accident;}).length;
+  var h="<div style='padding:14px 18px'><div class='mets' style='margin-bottom:1rem'>"
+    +"<div class='met'><div class='mv b'>"+recs.length+"</div><div class='ml'>Inspections</div></div>"
+    +"<div class='met'><div class='mv "+(totSAR>0?"r":"g")+"'>"+(totSAR>0?totSAR.toFixed(2):"0")+"</div><div class='ml'>Total SAR</div></div>"
+    +"<div class='met'><div class='mv "+(viols>0?"a":"g")+"'>"+viols+"</div><div class='ml'>Violations</div></div>"
+    +"<div class='met'><div class='mv "+(accs>0?"r":"g")+"'>"+accs+"</div><div class='ml'>Accidents</div></div></div>"
+    +"<div class='tw'><table class='rtbl'><thead><tr><th>Ref</th><th>Date</th><th>Vehicle</th><th>KM</th><th>Issues</th><th>SAR</th><th>Viol</th><th>Accident</th></tr></thead><tbody>";
+  if(!recs.length)h+="<tr><td colspan='8' style='text-align:center;color:var(--g4);padding:1rem'>No records</td></tr>";
+  recs.forEach(function(r){h+="<tr><td><a href='#' onclick='showDet(\""+r.ref+"\");return false' style='color:var(--bl);font-weight:600'>"+r.ref+"</a></td><td>"+fmtD(r.date)+"</td><td>"+(r.plate||r.asset)+" "+r.make+"</td><td>"+(r.kmDriven||"-")+"</td><td class='c'><span class='bdg "+(r.issueCount>0?"bba":"bbg")+"'>"+r.issueCount+"</span></td><td style='font-weight:600;color:"+((r.totalSAR||0)>0?"var(--rd)":"var(--g5)")+'">'+ ((r.totalSAR||0)>0?r.totalSAR.toFixed(2):"-")+"</td><td class='c'>"+(r.violations?"<span class='bdg bbr'>Yes</span>":"<span class='bdg bbg'>No</span>")+"</td><td class='c'>"+(r.accident?"<span class='bdg bbr'>Yes</span>":"<span class='bdg bbg'>No</span>")+"</td></tr>";});
+  h+="</tbody></table></div></div>";
+  el.innerHTML=h;
+}
+
+function renderDmg(){
+  var recs=RECORDS.filter(function(r){return r.issueCount>0||(r.totalSAR||0)>0;});
+  var tb=document.getElementById("dmg_tb");tb.innerHTML="";
+  var empty=document.getElementById("dmg_empty");
+  if(!recs.length){empty.style.display="block";return;}empty.style.display="none";
+  recs.forEach(function(r){
+    var sar=r.totalSAR||0;var tr=document.createElement("tr");
+    tr.innerHTML="<td><a href='#' onclick='showDet(\""+r.ref+"\");return false' style='color:var(--bl);font-weight:600'>"+r.ref+"</a></td>"
+      +"<td>"+fmtD(r.date)+"</td><td>"+(r.plate||r.asset)+"<br><span style='font-size:11px;color:var(--g4)'>"+r.make+" "+r.model+"</span></td>"
+      +"<td>"+(r.empName||"-")+"</td><td>"+(r.dept||"-")+"</td>"
+      +"<td><span class='bdg bba'>"+r.issueCount+"</span></td>"
+      +"<td style='font-weight:700;color:"+(sar>0?"var(--rd)":"var(--g5)")+"'>"+(sar>0?sar.toFixed(2):"-")+"</td>"
+      +"<td>"+(r.recovery||"-")+"</td>"
+      +"<td>"+(sar>0?"<span class='bdg bbr'>Charges</span>":"<span class='bdg bba'>Review</span>")+"</td>";
+    tb.appendChild(tr);
+  });
+}
+
+function renderIssuances(){
+  var q=(document.getElementById("iss_q")?document.getElementById("iss_q").value:"").toLowerCase();
+  var isss=ISSUANCES.filter(function(r){return !q||JSON.stringify(r).toLowerCase().indexOf(q)>=0;});
+  var tb=document.getElementById("iss_tb");tb.innerHTML="";
+  var empty=document.getElementById("iss_empty");
+  var now=new Date();
+  if(!isss.length){empty.style.display="block";return;}empty.style.display="none";
+  isss.forEach(function(r){
+    var od=r.status==="Active"&&r.returnDate&&new Date(r.returnDate)<now;
+    var tr=document.createElement("tr");
+    tr.innerHTML="<td style='font-weight:600;color:var(--bl)'>"+r.ref+"</td>"
+      +"<td>"+fmtD(r.date)+"</td>"
+      +"<td>"+(r.returnDate?fmtD(r.returnDate):"-")+(od?" <span class='bdg bbr'>OVERDUE</span>":"")+"</td>"
+      +"<td><strong>"+(r.plate||r.asset)+"</strong><br><span style='font-size:11px;color:var(--g4)'>"+r.make+" "+r.model+"</span></td>"
+      +"<td>"+(r.empName||"-")+"<br><span style='font-size:11px;color:var(--g4)'>"+(r.empId||"")+"</span></td>"
+      +"<td>"+(r.dept||"-")+"</td><td>"+(r.purpose||"-")+"</td>"
+      +"<td>"+(r.status==="Active"?"<span class='bdg bba'>Active</span>":"<span class='bdg bbg'>Returned</span>")+"</td>";
+    tb.appendChild(tr);
+  });
+}
+
+function showDet(ref){
+  var rec=null;for(var k=0;k<RECORDS.length;k++){if(RECORDS[k].ref===ref){rec=RECORDS[k];break;}}if(!rec)return;
+  document.getElementById("modal_t").textContent="Inspection: "+ref;
+  var sar=rec.totalSAR||0;
+  var fields=[["Ref",rec.ref],["Date",fmtD(rec.date)],["Asset",rec.asset],["Plate",rec.plate],["Vehicle",rec.make+" "+rec.model],["Type",rec.vtype],["KM driven",rec.kmDriven],["Fuel issued",rec.fuelIssued],["Fuel returned",rec.fuelReturn],["Employee",rec.empName],["Emp ID",rec.empId],["Dept",rec.dept],["Site",rec.site],["Date issued",fmtD(rec.dateIssued)],["Days used",rec.daysUsed],["Violations",rec.violations?"Yes ("+rec.violCount+" SAR "+rec.violAmt+")":"No"],["Accident",rec.accident?"Yes ref: "+rec.accRef:"No"],["Condition",rec.overall],["Redeploy",rec.redeploy],["Recovery",rec.recovery]];
+  var h="<div class='mets'><div class='met'><div class='mv "+(rec.issueCount>0?"a":"g")+"'>"+rec.issueCount+"</div><div class='ml'>Issues</div></div><div class='met'><div class='mv "+(rec.liableCount>0?"r":"g")+"'>"+rec.liableCount+"</div><div class='ml'>Liable</div></div><div class='met'><div class='mv "+(sar>0?"r":"g")+"'>"+(sar>0?sar.toFixed(2):"0")+"</div><div class='ml'>SAR</div></div><div class='met'><div class='mv b'>"+(rec.photoCount||0)+"</div><div class='ml'>Photos</div></div></div>";
+  h+="<div class='g2' style='margin-bottom:1rem;gap:8px'>";
+  fields.forEach(function(f){h+="<div><div style='font-size:10px;font-weight:700;color:var(--g4);text-transform:uppercase'>"+f[0]+"</div><div style='font-size:12px;font-weight:500'>"+(f[1]||"-")+"</div></div>";});
+  h+="</div>";
+  if(rec.issues&&rec.issues.length>0){
+    h+="<h4 style='font-size:11px;font-weight:700;color:var(--g5);text-transform:uppercase;margin-bottom:8px'>Issues found</h4><div class='tw'><table class='rtbl'><thead><tr><th>Description</th><th>Category</th><th>Liable?</th></tr></thead><tbody>";
+    rec.issues.forEach(function(x){h+="<tr><td>"+x.d+"</td><td><span class='bdg bbl'>"+x.c+"</span></td><td>"+(x.l?"<span class='bdg bbr'>Yes</span>":"<span class='bdg bbx'>Review</span>")+"</td></tr>";});
+    h+="</tbody></table></div>";
+  }
+  if(rec.photos&&rec.photos.length>0){
+    h+="<h4 style='font-size:11px;font-weight:700;color:var(--g5);text-transform:uppercase;margin:14px 0 8px'>Photo evidence ("+rec.photos.length+")</h4>";
+    h+="<div style='display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px'>";
+    rec.photos.forEach(function(p){
+      h+="<div style='position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--g2)'>"
+        +"<img src='"+p.url+"' style='width:100%;aspect-ratio:1;object-fit:cover;display:block;cursor:pointer' onclick='window.open(this.src)'/>"
+        +"<div style='position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.6);color:#fff;font-size:9px;padding:3px 5px;text-align:center'>"+escHtml(p.lbl)+"</div></div>";
+    });
+    h+="</div>";
+  }
+  if(rec.remarks)h+="<div style='margin-top:12px;padding:10px 14px;background:var(--g0);border-radius:var(--rr);font-size:12px'><strong>Remarks:</strong> "+rec.remarks+"</div>";
+  h+="<div style='text-align:center;margin-top:16px'><button class='btn btn-b' onclick='printRecordFromModal(\""+ref+"\")'>&#128424; Print this inspection</button></div>";
+  document.getElementById("modal_b").innerHTML=h;
+  document.getElementById("rec_modal").classList.add("on");
+}
+function closeModal(){document.getElementById("rec_modal").classList.remove("on");}
+
+function exportCSV(){
+  var hdrs=["Ref","Date","Asset","Plate","Make","Model","Type","KM Issued","KM Return","KM Driven","Fuel Issued","Fuel Return","Employee","Emp ID","Dept","CC","Title","Mobile","Site","Supervisor","Date Issued","Days","Purpose","Violations","Viol Count","Viol SAR","Accident","Issues","Liable","Total SAR","Overall","Redeploy","Recovery","WO","Remarks"];
+  var rows=RECORDS.map(function(r){return[r.ref,r.date,r.asset,r.plate,r.make,r.model,r.vtype,r.kmIssued,r.kmReturn,r.kmDriven,r.fuelIssued,r.fuelReturn,r.empName,r.empId,r.dept,r.cc,r.title,r.mobile,r.site,r.supervisor,r.dateIssued,r.daysUsed,r.purpose,r.violations?"Yes":"No",r.violCount,r.violAmt,r.accident?"Yes":"No",r.issueCount,r.liableCount,r.totalSAR||0,r.overall,r.redeploy,r.recovery,r.wo,r.remarks].map(function(v){return'"'+(v||"").toString().replace(/"/g,'""')+'"';});});
+  var ih=["Ref","Date","Exp Return","Asset","Plate","Make","Model","Employee","Emp ID","Dept","KM","Fuel","Purpose","Status"];
+  var ir=ISSUANCES.map(function(r){return[r.ref,r.date,r.returnDate,r.asset,r.plate,r.make,r.model,r.empName,r.empId,r.dept,r.km,r.fuel,r.purpose,r.status].map(function(v){return'"'+(v||"").toString().replace(/"/g,'""')+'"';});});
+  var dh=["Insp Ref","Date","Asset","Plate","Employee","Issue","Category","Liable"];
+  var dr=[];RECORDS.forEach(function(r){(r.issues||[]).forEach(function(x){dr.push([r.ref,r.date,r.asset,r.plate,r.empName,x.d,x.c,x.l?"Yes":"No"].map(function(v){return'"'+(v||"").toString().replace(/"/g,'""')+'"';}));});});
+  var csv="EXPERTISE CONTRACTING FLEET INSPECTION REPORT\nGenerated: "+new Date().toLocaleString()+"\n\n";
+  csv+="=== RETURN INSPECTIONS ===\n"+hdrs.map(function(x){return'"'+x+'"';}).join(",")+"\n"+rows.map(function(r){return r.join(",");}).join("\n");
+  csv+="\n\n=== ISSUANCES ===\n"+ih.map(function(x){return'"'+x+'"';}).join(",")+"\n"+ir.map(function(r){return r.join(",");}).join("\n");
+  csv+="\n\n=== ISSUES DETAIL ===\n"+dh.map(function(x){return'"'+x+'"';}).join(",")+"\n"+dr.map(function(r){return r.join(",");}).join("\n");
+  var blob=new Blob([csv],{type:"text/csv;charset=utf-8;"});
+  var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;
+  a.download="Fleet_Report_"+new Date().toISOString().slice(0,10)+".csv";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+function clearRecs(){if(confirm("Clear ALL records?")){RECORDS=[];ISSUANCES=[];buildReports();}}
+
+function fmtD(d){if(!d)return"-";try{return new Date(d).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});}catch(e){return d;}}
+function calcKm(){var ki=document.getElementById("v_kmi");var kr=document.getElementById("v_kmr");var kd=document.getElementById("v_kmd");if(!ki||!kr||!kd)return;var i=parseFloat(ki.value||0);var r=parseFloat(kr.value||0);kd.value=r>i?(r-i).toLocaleString()+" km":"";}
+function calcDays(){var ri=document.getElementById("r_issued");var vd=document.getElementById("v_date");var rd=document.getElementById("r_days");if(!ri||!vd||!rd)return;var i=ri.value;var r=vd.value;if(i&&r){var d=Math.max(0,Math.round((new Date(r)-new Date(i))/86400000));rd.value=d+" day"+(d!==1?"s":"");}}
+function initIss(){var ref="ISS-"+new Date().getFullYear()+"-"+String(Date.now()).slice(-6);var e=document.getElementById("i_ref");if(e)e.value=ref;var e2=document.getElementById("i_date");if(e2)e2.valueAsDate=new Date();}
+
+// ── PRINT / PDF REPORTS ──────────────────────────────────
+function escHtml(s){
+  if(s===null||s===undefined)return"";
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function printFullReport(){
+  var box=document.getElementById("print-report");
+  var now=new Date().toLocaleString();
+  var totalSAR=RECORDS.reduce(function(s,r){return s+(r.totalSAR||0);},0);
+  var active=ISSUANCES.filter(function(i){return i.status==="Active";}).length;
+
+  var h="<div style='font-family:Arial,sans-serif;color:#1E293B;padding:20px'>";
+  h+="<div style='text-align:center;border-bottom:3px solid #1F3864;padding-bottom:14px;margin-bottom:20px'>";
+  h+="<div style='font-size:20px;font-weight:700;color:#1F3864'>Expertise Contracting Co. Ltd</div>";
+  h+="<div style='font-size:14px;color:#64748B;margin-top:4px'>Fleet Inspection & Issuance Report</div>";
+  h+="<div style='font-size:11px;color:#94A3B8;margin-top:6px'>Generated: "+escHtml(now)+"</div></div>";
+
+  // Summary metrics
+  h+="<div style='display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap'>";
+  h+=mkPrintMetric(RECORDS.length,"Total Inspections");
+  h+=mkPrintMetric(ISSUANCES.length,"Total Issuances");
+  h+=mkPrintMetric(active,"Vehicles Currently Out");
+  h+=mkPrintMetric(totalSAR.toFixed(2)+" SAR","Total Deductions");
+  h+="</div>";
+
+  // Section: Issuance Records
+  h+="<h2 style='font-size:14px;color:#1F3864;border-bottom:2px solid #E2E8F0;padding-bottom:6px;margin:20px 0 10px'>Vehicle Issuance Records ("+ISSUANCES.length+")</h2>";
+  if(ISSUANCES.length===0){
+    h+="<p style='color:#94A3B8;font-size:12px'>No issuance records.</p>";
+  }else{
+    h+="<table style='width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px'>";
+    h+="<thead><tr style='background:#F1F5F9'>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Ref</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Date Issued</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Exp. Return</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Vehicle</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Employee</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Dept</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Purpose</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Status</th></tr></thead><tbody>";
+    ISSUANCES.forEach(function(r){
+      h+="<tr>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.ref)+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(fmtD(r.date))+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.returnDate?fmtD(r.returnDate):"-")+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml((r.plate||r.asset))+" - "+escHtml(r.make)+" "+escHtml(r.model)+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.empName)+" ("+escHtml(r.empId)+")</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.dept)+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.purpose)+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.status)+"</td></tr>";
+    });
+    h+="</tbody></table>";
+  }
+
+  // Section: Return Inspections
+  h+="<h2 style='font-size:14px;color:#1F3864;border-bottom:2px solid #E2E8F0;padding-bottom:6px;margin:24px 0 10px'>Vehicle Return Inspections ("+RECORDS.length+")</h2>";
+  if(RECORDS.length===0){
+    h+="<p style='color:#94A3B8;font-size:12px'>No inspection records.</p>";
+  }else{
+    h+="<table style='width:100%;border-collapse:collapse;font-size:11px;margin-bottom:10px'>";
+    h+="<thead><tr style='background:#F1F5F9'>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Ref</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Date</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Vehicle</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Returner</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Dept</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>KM Driven</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:center'>Issues</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:right'>SAR</th>"
+      +"<th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Condition</th></tr></thead><tbody>";
+    RECORDS.forEach(function(r){
+      var sar=r.totalSAR||0;
+      h+="<tr>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.ref)+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(fmtD(r.date))+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml((r.plate||r.asset))+" - "+escHtml(r.make)+" "+escHtml(r.model)+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.empName)+" ("+escHtml(r.empId)+")</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.dept)+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.kmDriven)+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0;text-align:center'>"+r.issueCount+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0;text-align:right;"+(sar>0?"color:#DC2626;font-weight:700":"")+"'>"+(sar>0?sar.toFixed(2):"-")+"</td>"
+        +"<td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(r.overall)+"</td></tr>";
+    });
+    h+="</tbody></table>";
+
+    // Detailed issues breakdown per inspection that had issues
+    var withIssues=RECORDS.filter(function(r){return r.issues&&r.issues.length>0;});
+    if(withIssues.length>0){
+      h+="<h2 style='font-size:14px;color:#1F3864;border-bottom:2px solid #E2E8F0;padding-bottom:6px;margin:24px 0 10px'>Damage & Issue Detail</h2>";
+      withIssues.forEach(function(r){
+        h+="<div style='margin-bottom:14px;padding:10px;background:#F8FAFC;border-radius:6px;page-break-inside:avoid'>";
+        h+="<div style='font-weight:700;font-size:12px;margin-bottom:6px'>"+escHtml(r.ref)+" - "+escHtml((r.plate||r.asset))+" - "+escHtml(r.empName)+" ("+escHtml(fmtD(r.date))+")</div>";
+        h+="<table style='width:100%;border-collapse:collapse;font-size:10px'>";
+        h+="<thead><tr style='background:#E2E8F0'><th style='padding:4px;text-align:left'>Issue</th><th style='padding:4px;text-align:left'>Category</th><th style='padding:4px;text-align:left'>User Liable</th></tr></thead><tbody>";
+        r.issues.forEach(function(x){
+          h+="<tr><td style='padding:4px;border-bottom:1px solid #E2E8F0'>"+escHtml(x.d)+"</td><td style='padding:4px;border-bottom:1px solid #E2E8F0'>"+escHtml(x.c)+"</td><td style='padding:4px;border-bottom:1px solid #E2E8F0'>"+(x.l?"Yes":"Review")+"</td></tr>";
+        });
+        h+="</tbody></table>";
+        if(r.remarks)h+="<div style='font-size:10px;margin-top:6px;color:#475569'><strong>Remarks:</strong> "+escHtml(r.remarks)+"</div>";
+        if(r.photos&&r.photos.length>0){
+          h+="<div style='font-size:9px;font-weight:700;color:#64748B;text-transform:uppercase;margin-top:8px;margin-bottom:4px'>Photo evidence ("+r.photos.length+")</div>";
+          h+="<div style='display:grid;grid-template-columns:repeat(6,1fr);gap:6px'>";
+          r.photos.forEach(function(p){
+            h+="<div style='border:1px solid #E2E8F0;border-radius:4px;overflow:hidden'>"
+              +"<img src='"+p.url+"' style='width:100%;height:70px;object-fit:cover;display:block'/></div>";
+          });
+          h+="</div>";
+        }
+        h+="</div>";
+      });
+    }
+
+    // All photo evidence across all inspections (including clean ones with overview photos)
+    var withPhotos=RECORDS.filter(function(r){return r.photos&&r.photos.length>0;});
+    if(withPhotos.length>0){
+      h+="<h2 style='font-size:14px;color:#1F3864;border-bottom:2px solid #E2E8F0;padding-bottom:6px;margin:24px 0 10px'>Complete Photo Log</h2>";
+      withPhotos.forEach(function(r){
+        h+="<div style='margin-bottom:14px;page-break-inside:avoid'>";
+        h+="<div style='font-weight:700;font-size:11px;margin-bottom:6px;color:#1F3864'>"+escHtml(r.ref)+" - "+escHtml((r.plate||r.asset))+" ("+r.photos.length+" photos)</div>";
+        h+="<div style='display:grid;grid-template-columns:repeat(6,1fr);gap:6px'>";
+        r.photos.forEach(function(p){
+          h+="<div style='border:1px solid #E2E8F0;border-radius:4px;overflow:hidden'>"
+            +"<img src='"+p.url+"' style='width:100%;height:70px;object-fit:cover;display:block'/>"
+            +"<div style='font-size:7px;padding:2px;text-align:center;background:#F8FAFC;color:#64748B'>"+escHtml(p.lbl)+"</div></div>";
+        });
+        h+="</div></div>";
+      });
+    }
+  }
+
+  h+="<div style='margin-top:30px;padding-top:14px;border-top:1px solid #E2E8F0;font-size:10px;color:#94A3B8;text-align:center'>TLD-VCR-001 - Expertise Contracting Co. Ltd - Transport & Logistics Division</div>";
+  h+="</div>";
+
+  box.innerHTML=h;
+  box.style.display="block";
+  window.print();
+  setTimeout(function(){box.style.display="none";box.innerHTML="";},500);
+}
+function mkPrintMetric(val,lbl){
+  return "<div style='flex:1;min-width:140px;border:1px solid #E2E8F0;border-radius:8px;padding:12px;text-align:center'>"
+    +"<div style='font-size:20px;font-weight:700;color:#1F3864'>"+val+"</div>"
+    +"<div style='font-size:10px;color:#94A3B8;text-transform:uppercase;margin-top:2px'>"+lbl+"</div></div>";
+}
+
+function printSingleInspection(){
+  var ref=document.getElementById("v_ref")?document.getElementById("v_ref").value:"";
+  var rec=null;
+  for(var k=0;k<RECORDS.length;k++){if(RECORDS[k].ref===ref){rec=RECORDS[k];break;}}
+  if(!rec){alert("No saved record found for this inspection yet.");return;}
+  printInspectionRecord(rec);
+}
+function printRecordFromModal(ref){
+  var rec=null;
+  for(var k=0;k<RECORDS.length;k++){if(RECORDS[k].ref===ref){rec=RECORDS[k];break;}}
+  if(!rec)return;
+  closeModal();
+  printInspectionRecord(rec);
+}
+function printInspectionRecord(rec){
+  var box=document.getElementById("print-report");
+  var sar=rec.totalSAR||0;
+  var h="<div style='font-family:Arial,sans-serif;color:#1E293B;padding:20px'>";
+  h+="<div style='text-align:center;border-bottom:3px solid #1F3864;padding-bottom:14px;margin-bottom:20px'>";
+  h+="<div style='font-size:20px;font-weight:700;color:#1F3864'>Expertise Contracting Co. Ltd</div>";
+  h+="<div style='font-size:14px;color:#64748B;margin-top:4px'>Vehicle Return Inspection Report</div>";
+  h+="<div style='font-size:11px;color:#94A3B8;margin-top:6px'>Ref: "+escHtml(rec.ref)+" | "+escHtml(fmtD(rec.date))+"</div></div>";
+
+  h+="<div style='display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap'>";
+  h+=mkPrintMetric(rec.issueCount,"Issues Found");
+  h+=mkPrintMetric(rec.liableCount,"User Liable");
+  h+=mkPrintMetric(sar.toFixed(2)+" SAR","Total Deductible");
+  h+=mkPrintMetric(rec.photoCount||0,"Photos Taken");
+  h+="</div>";
+
+  var fields=[["Asset ID",rec.asset],["Plate",rec.plate],["Make/Model",rec.make+" "+rec.model],["Type",rec.vtype],["KM Driven",rec.kmDriven],["Fuel Issued",rec.fuelIssued],["Fuel Returned",rec.fuelReturn],["Employee",rec.empName],["Employee ID",rec.empId],["Department",rec.dept],["Cost Center",rec.cc],["Site",rec.site],["Date Issued",fmtD(rec.dateIssued)],["Days Used",rec.daysUsed],["Violations",rec.violations?"Yes ("+rec.violCount+" / "+rec.violAmt+" SAR)":"No"],["Accident",rec.accident?"Yes - "+rec.accRef:"No"],["Overall Condition",rec.overall],["Re-deployment",rec.redeploy],["Recovery Method",rec.recovery]];
+  h+="<table style='width:100%;border-collapse:collapse;font-size:11px;margin-bottom:16px'>";
+  for(var i=0;i<fields.length;i+=2){
+    h+="<tr>";
+    h+="<td style='padding:6px;border:1px solid #E2E8F0;font-weight:700;background:#F8FAFC;width:18%'>"+escHtml(fields[i][0])+"</td>";
+    h+="<td style='padding:6px;border:1px solid #E2E8F0;width:32%'>"+escHtml(fields[i][1]||"-")+"</td>";
+    if(fields[i+1]){
+      h+="<td style='padding:6px;border:1px solid #E2E8F0;font-weight:700;background:#F8FAFC;width:18%'>"+escHtml(fields[i+1][0])+"</td>";
+      h+="<td style='padding:6px;border:1px solid #E2E8F0;width:32%'>"+escHtml(fields[i+1][1]||"-")+"</td>";
+    }else{ h+="<td colspan='2'></td>"; }
+    h+="</tr>";
+  }
+  h+="</table>";
+
+  if(rec.issues&&rec.issues.length>0){
+    h+="<h3 style='font-size:13px;color:#1F3864;border-bottom:2px solid #E2E8F0;padding-bottom:6px;margin:16px 0 10px'>Issues & Damage Found</h3>";
+    h+="<table style='width:100%;border-collapse:collapse;font-size:11px'>";
+    h+="<thead><tr style='background:#F1F5F9'><th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Description</th><th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>Category</th><th style='padding:6px;border:1px solid #E2E8F0;text-align:left'>User Liable</th></tr></thead><tbody>";
+    rec.issues.forEach(function(x){
+      h+="<tr><td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(x.d)+"</td><td style='padding:6px;border:1px solid #E2E8F0'>"+escHtml(x.c)+"</td><td style='padding:6px;border:1px solid #E2E8F0'>"+(x.l?"Yes":"Review")+"</td></tr>";
+    });
+    h+="</tbody></table>";
+  }else{
+    h+="<div style='padding:12px;background:#F0FDF4;border-radius:8px;color:#14532D;font-size:12px;margin-top:10px'>No issues found - vehicle returned in good order.</div>";
+  }
+
+  if(rec.photos&&rec.photos.length>0){
+    h+="<h3 style='font-size:13px;color:#1F3864;border-bottom:2px solid #E2E8F0;padding-bottom:6px;margin:20px 0 10px'>Photo Evidence ("+rec.photos.length+")</h3>";
+    h+="<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:10px;page-break-inside:avoid'>";
+    rec.photos.forEach(function(p){
+      h+="<div style='border:1px solid #E2E8F0;border-radius:6px;overflow:hidden;page-break-inside:avoid'>"
+        +"<img src='"+p.url+"' style='width:100%;height:140px;object-fit:cover;display:block'/>"
+        +"<div style='font-size:9px;padding:4px;text-align:center;background:#F8FAFC;color:#475569'>"+escHtml(p.lbl)+"</div></div>";
+    });
+    h+="</div>";
+  }
+
+  if(rec.remarks)h+="<div style='margin-top:14px;padding:10px;background:#F8FAFC;border-radius:6px;font-size:11px'><strong>Remarks:</strong> "+escHtml(rec.remarks)+"</div>";
+
+  h+="<div style='margin-top:30px;padding-top:14px;border-top:1px solid #E2E8F0;font-size:10px;color:#94A3B8;text-align:center'>TLD-VCR-001 - Expertise Contracting Co. Ltd - Transport & Logistics Division</div>";
+  h+="</div>";
+
+  box.innerHTML=h;
+  box.style.display="block";
+  window.print();
+  setTimeout(function(){box.style.display="none";box.innerHTML="";},500);
+}
+
+function init(){
+  var ref="VCR-"+new Date().getFullYear()+"-"+String(Date.now()).slice(-6);
+  document.getElementById("v_ref").value=ref;
+  var now=new Date();document.getElementById("v_date").valueAsDate=now;
+  document.getElementById("v_time").value=now.toTimeString().slice(0,5);
+  buildAcc();buildZones();buildTires();buildInt();buildMech();
+  updateNav();initIss();
+  RECORDS=[
+    {ref:"VCR-2025-100001",date:"2025-06-10",asset:"VH-1042",plate:"1234 ABC",make:"Toyota",model:"Land Cruiser",vtype:"SUV 4x4",year:"2022",kmIssued:"45000",kmReturn:"45320",kmDriven:"320 km",fuelIssued:"Full",fuelReturn:"Half",empName:"Ahmed Al-Rashidi",empId:"EMP-4521",dept:"Operations",cc:"CC-1104",title:"Site Foreman",mobile:"+966 50 111 2233",site:"Ras Tanura",supervisor:"Mohammed Al-Harbi",dateIssued:"2025-06-05",daysUsed:"5 days",purpose:"Site transport",violations:false,accident:false,issueCount:2,liableCount:1,totalSAR:450,overall:"Fair",redeploy:"Workshop",recovery:"Salary deduction",wo:"WO-5541",remarks:"Front bumper dented, seat stained.",issues:[{d:"Front bumper: D minor",c:"Body damage",l:true},{d:"Driver seat: Stained",c:"Interior",l:true}],photoCount:3,submittedAt:"2025-06-10T10:30:00Z"},
+    {ref:"VCR-2025-100002",date:"2025-06-12",asset:"VH-1055",plate:"5678 DEF",make:"Ford",model:"F-150",vtype:"Pickup Truck",year:"2021",kmIssued:"62000",kmReturn:"62180",kmDriven:"180 km",fuelIssued:"3/4",fuelReturn:"3/4",empName:"Khalid Al-Dosari",empId:"EMP-3312",dept:"Maintenance",cc:"CC-0920",title:"Technician",mobile:"+966 55 444 5566",site:"Jubail",supervisor:"Abdullah Al-Fahad",dateIssued:"2025-06-11",daysUsed:"1 day",purpose:"Equipment delivery",violations:false,accident:false,issueCount:0,liableCount:0,totalSAR:0,overall:"Good",redeploy:"Yes",recovery:"",wo:"",remarks:"",issues:[],photoCount:0,submittedAt:"2025-06-12T14:00:00Z"},
+    {ref:"VCR-2025-100003",date:"2025-06-15",asset:"VH-1061",plate:"9012 GHI",make:"GMC",model:"Suburban",vtype:"SUV 4x4",year:"2023",kmIssued:"18000",kmReturn:"18550",kmDriven:"550 km",fuelIssued:"Full",fuelReturn:"1/4",empName:"Faisal Al-Mutairi",empId:"EMP-5890",dept:"HSE",cc:"CC-2201",title:"HSE Officer",mobile:"+966 54 777 8899",site:"Dhahran",supervisor:"Saleh Al-Anazi",dateIssued:"2025-06-12",daysUsed:"3 days",purpose:"HSE inspections",violations:true,violCount:1,violAmt:500,accident:false,issueCount:3,liableCount:2,totalSAR:1200,overall:"Poor",redeploy:"After cleaning",recovery:"Salary deduction",wo:"WO-5589",remarks:"Scratches, fuel shortage, traffic fine.",issues:[{d:"Right fender: S minor",c:"Body damage",l:true},{d:"Rear carpet: Stained",c:"Interior",l:true},{d:"Traffic violations 1",c:"Violation",l:true}],photoCount:5,submittedAt:"2025-06-15T09:15:00Z"}
+  ];
+  ISSUANCES=[
+    {ref:"ISS-2025-200001",date:"2025-06-05",returnDate:"2025-06-10",asset:"VH-1042",plate:"1234 ABC",make:"Toyota",model:"Land Cruiser",vtype:"SUV 4x4",empName:"Ahmed Al-Rashidi",empId:"EMP-4521",dept:"Operations",cc:"CC-1104",title:"Site Foreman",mobile:"+966 50 111 2233",site:"Ras Tanura",supervisor:"Mohammed Al-Harbi",km:"45000",fuel:"Full",purpose:"Site transport",condition:"Good",status:"Returned",returnRef:"VCR-2025-100001"},
+    {ref:"ISS-2025-200002",date:"2025-06-11",returnDate:"2025-06-12",asset:"VH-1055",plate:"5678 DEF",make:"Ford",model:"F-150",vtype:"Pickup Truck",empName:"Khalid Al-Dosari",empId:"EMP-3312",dept:"Maintenance",cc:"CC-0920",title:"Technician",mobile:"+966 55 444 5566",site:"Jubail",supervisor:"Abdullah Al-Fahad",km:"62000",fuel:"3/4",purpose:"Equipment delivery",condition:"Good",status:"Returned",returnRef:"VCR-2025-100002"},
+    {ref:"ISS-2025-200003",date:"2025-06-20",returnDate:"2025-06-22",asset:"VH-1078",plate:"3456 JKL",make:"Toyota",model:"Hilux",vtype:"Pickup Truck",empName:"Tariq Al-Qahtani",empId:"EMP-7721",dept:"Logistics",cc:"CC-3310",title:"Coordinator",mobile:"+966 56 333 4455",site:"Dammam Port",supervisor:"Ibrahim Al-Sulami",km:"33200",fuel:"Full",purpose:"Port logistics",condition:"Excellent",status:"Active"}
+  ];
+}
+init();
+</script></body></html>
